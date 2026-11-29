@@ -1,0 +1,427 @@
+<USER_REQUEST>
+# WORKSPHERE — PHASE 6: COMPLETE SECURITY AUDIT, TESTING & QUALITY ASSURANCE
+
+Act as a Senior Application Security Engineer, QA Automation Engineer, DevOps Engineer and Full-Stack Software Architect.
+
+The WorkSphere SaaS application has completed its core development, including frontend, backend, PostgreSQL, Prisma ORM, authentication, authorization, multi-tenancy, integrations, notifications and advanced SaaS features.
+
+Your responsibility is to conduct a complete application audit, identify vulnerabilities, fix bugs, optimize performance and prepare the application for production deployment.
+
+IMPORTANT:
+- Preserve the existing WorkSphere UI design.
+- Do not remove working features.
+- Do not replace real APIs with mock implementations.
+- Do not compromise existing database records.
+- Do not claim that a test passed unless it was actually executed.
+- Fix identified problems rather than hiding errors.
+- Back up important data before risky database changes.
+
+## 1. COMPLETE CODEBASE AUDIT
+
+Inspect the entire project.
+
+Review:
+- Frontend architecture.
+- Backend architecture.
+- API routes.
+- Controllers and services.
+- Database schema.
+- Prisma relationships.
+- Authentication middleware.
+- Authorization middleware.
+- Third-party integrations.
+- Environment variables.
+- Error handling.
+- Logging.
+- Dependency versions.
+
+Identify:
+- Unused code.
+- Duplicate functions.
+- Broken imports.
+- Missing dependencies.
+- Unhandled exceptions.
+- Incomplete features.
+- Security vulnerabilities.
+- Dead routes.
+- Unnecessary database queries.
+
+Create a detailed audit report.
+
+## 2. AUTHENTICATION SECURITY TESTING
+
+Test:
+- Registration.
+- Login.
+- Logout.
+- Password hashing.
+- Password reset.
+- JWT verification.
+- Token expiration.
+- Refresh token rotation.
+- Session invalidation.
+- Protected routes.
+- Brute-force protection.
+- Account enumeration risks.
+
+Verify that unauthorized users cannot access protected APIs.
+
+## 3. AUTHORIZATION AND MULTI-TENANT SECURITY
+
+Test all user roles:
+
+- Super Admin.
+- Organization Owner.
+- Organization Admin.
+- Project Manager.
+- Team Lead.
+- Employee.
+- Client.
+
+Verify:
+- Users cannot access another organization's records.
+- Users cannot modify unauthorized projects.
+- Employees cannot perform admin operations.
+- Clients cannot access internal company information.
+- API permissions are enforced server-side.
+- Organization IDs cannot be manipulated to bypass access controls.
+
+Perform IDOR and privilege-escalation testing.
+
+## 4. API SECURITY AUDIT
+
+Check for:
+
+- SQL injection.
+- Cross-site scripting (XSS).
+- Cross-site request forgery (CSRF), where applicable.
+- Broken access control.
+- Insecure direct object references.
+- Mass assignment vulnerabilities.
+- Improper input validation.
+- Rate-limiting failures.
+- CORS misconfiguration.
+- Sensitive information exposure.
+- Unsafe file uploads.
+- Insecure HTTP headers.
+
+Use secure validation and sanitization.
+
+## 5. DATABASE INTEGRITY TESTING
+
+Verify:
+- All Prisma models.
+- Foreign key relationships.
+- Database constraints.
+- Unique constraints.
+- Cascading operations.
+- Transactions.
+- Database indexes.
+- Migration consistency.
+- Referential integrity.
+- Organization-level isolation.
+
+Test:
+- Create operations.
+- Update operations.
+- Delete operations.
+- Concurrent updates.
+- Duplicate records.
+- Invalid references.
+
+Ensure no accidental data loss.
+
+## 6. COMPLETE FUNCTIONAL TESTING
+
+Test every WorkSphere module.
+
+Dashboard:
+- Statistics.
+- Analytics.
+- Recent activities.
+- Charts.
+
+Projects:
+- Create.
+- Read.
+- Update.
+- Delete.
+- Assignments.
+- Status updates.
+
+Clients:
+- Create.
+- Edit.
+- Delete.
+- Search.
+- Client relationships.
+
+Tasks:
+- Creation.
+- Assignments.
+- Priorities.
+- Deadlines.
+- Comments.
+- Kanban updates.
+
+Reports:
+- Analytics.
+- Date filters.
+- CSV export.
+- PDF export.
+
+Meetings:
+- Scheduling.
+- Editing.
+- Deletion.
+- Notes.
+
+Notifications:
+- Real-time delivery.
+- Read status.
+- Notification history.
+
+Settings:
+- Profile updates.
+- Password changes.
+- Organization settings.
+- Permissions.
+
+Integrations:
+- Jira.
+- Slack.
+- Google Calendar.
+- OAuth authentication.
+- Synchronization.
+- Error handling.
+- Disconnection.
+
+Subscriptions:
+- Plans.
+- Billing.
+- Upgrade and downgrade.
+- Payment test mode.
+- Subscription status.
+
+## 7. AUTOMATED TESTING
+
+Implement and execute:
+
+Backend:
+- Unit tests.
+- API integration tests.
+- Authentication tests.
+- Authorization tests.
+- Database tests.
+
+Frontend:
+- Component tests.
+- Form validation tests.
+- Navigation tests.
+- API integration tests.
+
+End-to-end:
+- Playwright or Cypress.
+
+Use:
+- Jest or Vitest.
+- Supertest.
+- Playwright.
+
+Create reusable test suites.
+
+## 8. PERFORMANCE TESTING
+
+Analyze:
+- API response times.
+- Database query performance.
+- Slow endpoints.
+- N+1 queries.
+- Memory usage.
+- Frontend rendering.
+- Large data handling.
+- Pagination.
+- Concurrent requests.
+
+Optimize slow queries and unnecessary API requests.
+
+Perform load testing with realistic test data.
+
+Do not overload production services.
+
+## 9. THIRD-PARTY INTEGRATION AUDIT
+
+Verify all integrations using real test environments.
+
+Jira:
+- Authentication.
+- Project synchronization.
+- Issue synchronization.
+- Error handling.
+
+Slack:
+- OAuth.
+- Channel selection.
+- Message delivery.
+
+Google Calendar:
+- OAuth.
+- Event creation.
+- Event synchronization.
+- Token refresh.
+
+Payment gateway:
+- Test transactions.
+- Webhook verification.
+- Payment status.
+- Failed payment handling.
+
+Do not mark integrations as successful without verified API responses.
+
+## 10. FRONTEND QUALITY AUDIT
+
+Verify:
+- All buttons work.
+- All forms work.
+- All navigation links work.
+- All dropdowns work.
+- All modals work.
+- All charts load correctly.
+- All tables display actual data.
+- Search and filters work.
+- Loading indicators work.
+- Error messages are understandable.
+- Empty states are handled.
+
+Check responsive layouts on:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Preserve the existing WorkSphere visual design.
+
+## 11. ERROR HANDLING AND LOGGING
+
+Implement:
+- Centralized error handling.
+- Structured backend logs.
+- Request logging.
+- Database error handling.
+- API timeout handling.
+- Integration failure logging.
+- User-friendly frontend errors.
+- Production-safe error responses.
+
+Never expose stack traces or sensitive information to end users.
+
+## 12. SECURITY DEPENDENCY AUDIT
+
+Review:
+- npm dependencies.
+- Outdated packages.
+- Vulnerable packages.
+- Deprecated packages.
+- Unused dependencies.
+
+Run appropriate dependency security scans.
+
+Update vulnerable dependencies carefully without breaking the application.
+
+## 13. PRODUCTION READINESS CHECKLIST
+
+Verify:
+- Environment variables.
+- Production database connection.
+- Database migrations.
+- Secure JWT secrets.
+- CORS.
+- HTTPS readiness.
+- API health checks.
+- Logging.
+- Error monitoring.
+- Backup strategy.
+- Database recovery procedure.
+- File storage configuration.
+- Rate limiting.
+- Build process.
+
+Create a production environment configuration template.
+
+Never commit actual secrets.
+
+## 14. FINAL BUG FIXING
+
+Fix all critical and high-severity issues.
+
+Classify remaining findings:
+
+- Critical.
+- High.
+- Medium.
+- Low.
+
+Do not silently ignore unresolved vulnerabilities.
+
+Re-run the relevant tests after every important fix.
+
+## 15. FINAL AUDIT REPORT
+
+Generate a professional report containing:
+
+1. Project architecture review.
+2. Security vulnerabilities discovered.
+3. Vulnerabilities fixed.
+4. Database integrity results.
+5. API testing results.
+6. Authentication and authorization results.
+7. Multi-tenant isolation results.
+8. Frontend functionality results.
+9. Integration testing results.
+10. Performance results.
+11. Automated test results.
+12. Remaining issues.
+13. Production readiness assessment.
+
+For each test, include:
+- Test name.
+- Expected result.
+- Actual result.
+- Pass or fail.
+- Evidence or test output.
+
+## FINAL ACCEPTANCE CRITERIA
+
+WorkSphere must not be declared production-ready until:
+
+- Critical security issues are resolved.
+- High-severity vulnerabilities are resolved or explicitly documented with mitigation.
+- Authentication works.
+- Authorization works.
+- Multi-tenant isolation is verified.
+- Database integrity is confirmed.
+- Core CRUD operations work.
+- Frontend and backend integration works.
+- Automated tests are executed.
+- Production build succeeds.
+- Deployment configuration is verified.
+
+If external credentials or services are unavailable, clearly identify those items as unverified.
+
+Do not fake test results.
+
+Start by auditing the existing project, then fix issues systematically and re-test the application.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-09T19:32:25+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\yashp\Projects\atlassian-website\styles.css (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- c:\Users\yashp\Projects\atlassian-website\app.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\yashp\Projects\atlassian-website\README.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\yashp\Projects\atlassian-website\backend\src\routes\task.routes.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\yashp\Projects\atlassian-website\backend\src\routes\index.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\yashp\Projects\atlassian-website\backend\src\routes\integration.routes.js (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

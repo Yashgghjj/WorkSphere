@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - WorkSphere SaaS &amp; Jira Cloud</title>
+  <meta name="description" content="Sign in to your WorkSphere account to track projects, manage agile sprints, and collaborate with your team.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261119_auth">
+  <style>
+    /* Dedicated WorkSphere Authentication Page Styles */
+    body.login-page-body {
+      min-height: 100vh;
+      background: var(--saas-body-bg, #F8FAFD);
+      color: var(--saas-text-body, #374151);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-theme="dark"] body.login-page-body {
+      background: #0D1117;
+      color: #E6EDF3;
+    }
+
+    .login-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 36px;
+      z-index: 10;
+    }
+
+    .login-brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--saas-text-heading, #111827);
+    }
+
+    [data-theme="dark"] .login-brand-logo {
+      color: #FFFFFF;
+    }
+
+    .login-brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #FA6400;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 4px 14px rgba(250, 100, 0, 0.35);
+    }
+
+    .login-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .login-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--saas-radius-pill, 9999px);
+      border: 1px solid var(--saas-card-border, #E5E7EB);
+      background: var(--saas-card-bg, #FFFFFF);
+      color: var(--saas-text-heading, #1F2937);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .login-back-btn:hover {
+      border-color: #FA6400;
+      color: #FA6400;
+      transform: translateX(-2px);
+    }
+
+    [data-theme="dark"] .login-back-btn {
+      background: #161B22;
+      border-color: #30363D;
+      color: #C9D1D9;
+    }
+
+    .login-theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--saas-card-border, #E5E7EB);
+      background: var(--saas-card-bg, #FFFFFF);
+      color: var(--saas-text-muted, #4B5563);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .login-theme-btn:hover {
+      color: #FA6400;
+      border-color: #FA6400;
+    }
+
+    [data-theme="dark"] .login-theme-btn {
+      background: #161B22;
+      border-color: #30363D;
+      color: #F0F6FC;
+    }
+
+    /* Ambient Background Glows */
+    .saas-ambient-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .saas-glow-top-left {
+      top: -150px;
+      left: -150px;
+      background: radial-gradient(circle, rgba(250, 100, 0, 0.16) 0%, rgba(250, 100, 0, 0) 70%);
+    }
+
+    .saas-glow-bottom-left {
+      bottom: -150px;
+      right: -150px;
+      background: radial-gradient(circle, rgba(12, 102, 228, 0.14) 0%, rgba(12, 102, 228, 0) 70%);
+    }
+
+    /* Center Card */
+    .login-main-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      z-index: 10;
+    }
+
+    .login-card-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--saas-card-bg, #FFFFFF);
+      border: 1px solid var(--saas-card-border, #E5E7EB);
+      border-radius: 24px;
+      padding: 36px 36px 32px;
+      box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+
+    [data-theme="dark"] .login-card-box {
+      background: #161B22;
+      border-color: #30363D;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-card-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .login-header-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(250, 100, 0, 0.12);
+      color: #FA6400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .login-card-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--saas-text-heading, #111827);
+      margin-bottom: 8px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    [data-theme="dark"] .login-card-title {
+      color: #FFFFFF;
+    }
+
+    .login-card-subtitle {
+      font-size: 0.88rem;
+      color: var(--saas-text-muted, #6B7280);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Tabs Bar */
+    .login-tabs-bar {
+      display: flex;
+      background: var(--saas-surface-subtle, #F3F4F6);
+      border-radius: var(--saas-radius-pill, 9999px);
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+
+    [data-theme="dark"] .login-tabs-bar {
+      background: #0D1117;
+    }
+
+    .login-tab-btn {
+      flex: 1;
+      padding: 8px 16px;
+      border-radius: var(--saas-radius-pill, 9999px);
+      border: none;
+      background: transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--saas-text-muted, #6B7280);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .login-tab-btn.active {
+      background: var(--saas-card-bg, #FFFFFF);
+      color: var(--saas-text-heading, #111827);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .login-tab-btn.active {
+      background: #21262D;
+      color: #FFFFFF;
+    }
+
+    /* 1-Click Team Member Selection (Fills email, never bypasses password) */
+    .login-section-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--saas-text-muted, #6B7280);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .login-team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .login-member-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--saas-card-border, #E5E7EB);
+      background: var(--saas-surface-subtle, #F9FAFB);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .login-member-btn:hover {
+      border-color: #FA6400;
+      background: rgba(250, 100, 0, 0.04);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(250, 100, 0, 0.12);
+    }
+
+    [data-theme="dark"] .login-member-btn {
+      background: #0D1117;
+      border-color: #30363D;
+    }
+
+    [data-theme="dark"] .login-member-btn:hover {
+      background: rgba(250, 100, 0, 0.08);
+      border-color: #FA6400;
+    }
+
+    .login-member-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .login-member-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-member-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--saas-text-heading, #111827);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    [data-theme="dark"] .login-member-name {
+      color: #F0F6FC;
+    }
+
+    .login-member-role {
+      font-size: 0.7rem;
+      color: var(--saas-text-muted, #6B7280);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Divider */
+    .login-divider-row {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      color: var(--saas-text-muted, #9CA3AF);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .login-divider-row::before,
+    .login-divider-row::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--saas-card-border, #E5E7EB);
+    }
+
+    [data-theme="dark"] .login-divider-row::before,
+    [data-theme="dark"] .login-divider-row::after {
+      background: #30363D;
+    }
+
+    .login-divider-row span {
+      padding: 0 12px;
+    }
+
+    /* Form Fields */
+    .login-form-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .login-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .login-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--saas-text-heading, #374151);
+    }
+
+    [data-theme="dark"] .login-label {
+      color: #C9D1D9;
+    }
+
+    .login-forgot-link {
+      font-size: 0.75rem;
+      color: #FA6400;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .login-forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .login-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--saas-card-border, #D1D5DB);
+      background: var(--saas-card-bg, #FFFFFF);
+      color: var(--saas-text-heading, #111827);
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    [data-theme="dark"] .login-input {
+      background: #0D1117;
+      border-color: #30363D;
+      color: #F0F6FC;
+    }
+
+    .login-input:focus {
+      border-color: #FA6400;
+      box-shadow: 0 0 0 3px rgba(250, 100, 0, 0.15);
+    }
+
+    .login-pwd-toggle {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    .login-pwd-toggle:hover {
+      opacity: 1;
+    }
+
+    .login-submit-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--saas-radius-pill, 9999px);
+      border: none;
+      background: #FA6400;
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(250, 100, 0, 0.25);
+      margin-top: 8px;
+    }
+
+    .login-submit-btn:hover:not(:disabled) {
+      background: #E05300;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(250, 100, 0, 0.35);
+    }
+
+    .login-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* SSO Social Buttons Grid */
+    .login-sso-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .login-sso-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--saas-card-border, #E5E7EB);
+      background: var(--saas-surface-subtle, #F9FAFB);
+      color: var(--saas-text-heading, #374151);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    [data-theme="dark"] .login-sso-btn {
+      background: #0D1117;
+      border-color: #30363D;
+      color: #C9D1D9;
+    }
+
+    .login-sso-btn:hover {
+      background: var(--saas-card-bg, #FFFFFF);
+      border-color: #FA6400;
+      color: #FA6400;
+    }
+
+    /* Form Feedback Notice Banner */
+    .login-alert-banner {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .login-alert-banner.error {
+      display: flex;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #DC2626;
+    }
+
+    [data-theme="dark"] .login-alert-banner.error {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #F87171;
+    }
+
+    .login-alert-banner.success {
+      display: flex;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #059669;
+    }
+
+    [data-theme="dark"] .login-alert-banner.success {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34D399;
+    }
+
+    .login-alert-banner.info {
+      display: flex;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #2563EB;
+    }
+
+    /* Footer */
+    .login-page-footer {
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 0.78rem;
+      color: var(--saas-text-muted, #9CA3AF);
+      z-index: 10;
+    }
+
+    .login-page-footer a {
+      color: var(--saas-text-muted, #6B7280);
+      text-decoration: none;
+      margin: 0 6px;
+    }
+    .login-page-footer a:hover {
+      color: #FA6400;
+      text-decoration: underline;
+    }
+
+    /* Modal Overlay for OAuth Setup & Forgot Password */
+    .auth-dialog-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .auth-dialog-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--saas-card-bg, #FFFFFF);
+      border: 1px solid var(--saas-card-border, #E5E7EB);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
+      position: relative;
+      color: var(--saas-text-body, #374151);
+    }
+
+    [data-theme="dark"] .auth-dialog-box {
+      background: #161B22;
+      border-color: #30363D;
+      color: #E6EDF3;
+    }
+
+    .auth-dialog-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--saas-surface-subtle, #F3F4F6);
+      border: 1px solid var(--saas-card-border, #E5E7EB);
+      color: var(--saas-text-muted, #6B7280);
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    [data-theme="dark"] .auth-dialog-close {
+      background: #21262D;
+      border-color: #30363D;
+      color: #8B949E;
+    }
+
+    .auth-dialog-close:hover {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="login-page-body">
+
+  <!-- Ambient Glow Backgrounds -->
+  <div class="saas-ambient-glow saas-glow-top-left" style="opacity: 0.5;"></div>
+  <div class="saas-ambient-glow saas-glow-bottom-left" style="opacity: 0.4;"></div>
+
+  <!-- Top Bar -->
+  <header class="login-top-bar">
+    <a href="index.html" class="login-brand-logo" aria-label="WorkSphere SaaS">
+      <div class="login-brand-badge">%</div>
+      <span>Work<span style="color:#FA6400;">Sphere</span></span>
+    </a>
+
+    <div class="login-top-actions">
+      <a href="index.html" class="login-back-btn" title="Back to Dashboard">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        <span>Back to Home</span>
+      </a>
+
+      <button class="login-theme-btn" id="loginThemeToggle" title="Toggle Dark/Light Mode">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Login Card Container -->
+  <main class="login-main-wrapper">
+    <div class="login-card-box">
+      <div class="login-card-header">
+        <div class="login-header-icon-wrap">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        </div>
+        <h1 class="login-card-title" id="loginMainHeading">Sign in to WorkSphere</h1>
+        <p class="login-card-subtitle" id="loginSubHeading">Track agile projects, collaborate across spaces, and power your sprint workflow.</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="login-tabs-bar">
+        <button class="login-tab-btn active" id="tabBtnSignIn">Sign In</button>
+        <button class="login-tab-btn" id="tabBtnRegister">Create Account</button>
+      </div>
+
+      <!-- Feedback Alert Banner -->
+      <div class="login-alert-banner" id="loginAlertBanner"></div>
+
+      <!-- 1-Click Authenticated Organization Member Cards (Fills email, requires user's password) -->
+      <div id="demoAccountsSection">
+        <div class="login-section-title">
+          <span>👑 AUTHENTICATED ORGANIZATION MEMBERS</span>
+        </div>
+        <div class="login-team-grid" id="orgMembersGrid">
+          <button type="button" class="login-member-btn" data-member-email="admin@chickmakers.com" data-member-name="shashank" title="Select shashank">
+            <div class="login-member-avatar" style="background: #FA6400;">S</div>
+            <div class="login-member-meta">
+              <span class="login-member-name">shashank</span>
+              <span class="login-member-role">🎯 UI Lead &amp; Org Owner</span>
+            </div>
+          </button>
+          <button type="button" class="login-member-btn" data-member-email="yash@worksphere.io" data-member-name="Yash Pandey" title="Select Yash Pandey">
+            <div class="login-member-avatar" style="background: #0C66E4;">YP</div>
+            <div class="login-member-meta">
+              <span class="login-member-name">Yash Pandey</span>
+              <span class="login-member-role">👑 Lead System Architect</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="login-divider-row">
+          <span>OR SIGN IN WITH CREDENTIALS</span>
+        </div>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="loginForm" class="login-form-pane">
+        <div class="login-form-group">
+          <label class="login-label" for="loginEmail">Work email</label>
+          <div class="login-input-wrap">
+            <input type="email" id="loginEmail" class="login-input" placeholder="name@company.com" value="" required autofocus autocomplete="username">
+          </div>
+        </div>
+
+        <div class="login-form-group">
+          <div class="login-label-row">
+            <label class="login-label" for="loginPassword">Password</label>
+            <a href="#" class="login-forgot-link" id="loginForgotLink">Forgot password?</a>
+          </div>
+          <div class="login-input-wrap">
+            <input type="password" id="loginPassword" class="login-input" placeholder="Enter password" value="" required autocomplete="current-password">
+            <button type="button" class="login-pwd-toggle" id="pwdToggleBtn" aria-label="Toggle password visibility">👁</button>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; font-size: 0.82rem;">
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="rememberMeCheck" checked style="accent-color: #FA6400;">
+            <span>Remember this device for 30 days</span>
+          </label>
+        </div>
+
+        <button type="submit" class="login-submit-btn" id="loginSubmitBtn">
+          <span>Sign In to Workspace &rarr;</span>
+        </button>
+
+        <!-- Social SSO Buttons -->
+        <div class="login-sso-grid">
+          <button type="button" class="login-sso-btn" data-sso="google" id="btnSsoGoogle" title="Sign in with Google Workspace">
+            <svg viewBox="0 0 24 24" width="18" height="18" style="flex-shrink:0;">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.24v3.15C3.26 21.36 7.33 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.24C.45 8.16 0 9.98 0 12c0 2.02.45 3.84 1.24 5.42l4.04-3.15z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.24 6.58l4.04 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+            </svg>
+            <span>Google Workspace</span>
+          </button>
+          <button type="button" class="login-sso-btn" data-sso="microsoft" id="btnSsoMicrosoft" title="Sign in with Microsoft 365">
+            <svg viewBox="0 0 24 24" width="16" height="16" style="flex-shrink:0;">
+              <path fill="#F25022" d="M1 1h10v10H1z"/>
+              <path fill="#7FBA00" d="M13 1h10v10H13z"/>
+              <path fill="#00A4EF" d="M1 13h10v10H1z"/>
+              <path fill="#FFB900" d="M13 13h10v10H13z"/>
+            </svg>
+            <span>Microsoft 365</span>
+          </button>
+          <button type="button" class="login-sso-btn" data-sso="github" id="btnSsoGithub" title="Sign in with GitHub OAuth">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="flex-shrink:0;">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>GitHub SSO</span>
+          </button>
+          <button type="button" class="login-sso-btn" data-sso="slack" id="btnSsoSlack" title="Sign in with Slack Enterprise">
+            <svg viewBox="0 0 24 24" width="16" height="16" style="flex-shrink:0;">
+              <path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/>
+              <path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/>
+              <path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/>
+              <path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.527 2.527 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/>
+            </svg>
+            <span>Slack Enterprise</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Create Account Form (Hidden by default) -->
+      <form id="registerForm" class="login-form-pane" style="display: none;">
+        <div class="login-form-group">
+          <label class="login-label" for="regName">Full Name <span style="color:#EF4444;">*</span></label>
+          <div class="login-input-wrap">
+            <input type="text" id="regName" class="login-input" placeholder="e.g. Alex Morgan" required autocomplete="name">
+          </div>
+        </div>
+
+        <div class="login-form-group">
+          <label class="login-label" for="regWorkEmail">Work Email <span style="color:#EF4444;">*</span></label>
+          <div class="login-input-wrap">
+            <input type="email" id="regWorkEmail" class="login-input" placeholder="alex@company.com" required autocomplete="email">
+          </div>
+        </div>
+
+        <div class="login-form-group">
+          <label class="login-label" for="regOrgName">Organization / Team Name (Optional)</label>
+          <div class="login-input-wrap">
+            <input type="text" id="regOrgName" class="login-input" placeholder="e.g. Acme Engineering">
+          </div>
+        </div>
+
+        <div class="login-form-group">
+          <label class="login-label" for="regJobTitle">Role / Job Title</label>
+          <div class="login-input-wrap">
+            <input type="text" id="regJobTitle" class="login-input" placeholder="e.g. Senior Software Engineer">
+          </div>
+        </div>
+
+        <div class="login-form-group">
+          <label class="login-label" for="regPassword">Password <span style="color:#EF4444;">*</span></label>
+          <div class="login-input-wrap">
+            <input type="password" id="regPassword" class="login-input" placeholder="Min 8 chars, letters &amp; numbers" required autocomplete="new-password">
+            <button type="button" class="login-pwd-toggle" id="regPwdToggleBtn" aria-label="Toggle password visibility">👁</button>
+          </div>
+        </div>
+
+        <div class="login-form-group">
+          <label class="login-label" for="regConfirmPassword">Confirm Password <span style="color:#EF4444;">*</span></label>
+          <div class="login-input-wrap">
+            <input type="password" id="regConfirmPassword" class="login-input" placeholder="Re-enter password" required autocomplete="new-password">
+            <button type="button" class="login-pwd-toggle" id="regConfirmPwdToggleBtn" aria-label="Toggle password visibility">👁</button>
+          </div>
+        </div>
+
+        <button type="submit" class="login-submit-btn" id="regSubmitBtn">
+          <span>Create Account &amp; Launch &rarr;</span>
+        </button>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="login-page-footer">
+    <div>
+      <a href="#">Privacy Policy</a> &bull;
+      <a href="#">Terms of Service</a> &bull;
+      <a href="#">Security Trust Center</a> &bull;
+      <a href="jira.html">Jira Cloud</a>
+    </div>
+    <div style="margin-top: 6px;">&copy; 2026 WorkSphere, Inc. All rights reserved.</div>
+  </footer>
+
+  <!-- Floating Toast Notifications Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Dialog Modal for Forgot Password / Reset Password / OAuth Info -->
+  <div class="auth-dialog-overlay" id="authDialogModal">
+    <div class="auth-dialog-box" id="authDialogContent">
+      <button type="button" class="auth-dialog-close" id="closeAuthDialogBtn">&times;</button>
+      <div id="authDialogBody"></div>
+    </div>
+  </div>
+
+  <!-- Centralized API Client Service -->
+  <script src="api.js?v=20261119_auth"></script>
+
+  <!-- Dedicated Authentication Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Theme Management
+      const htmlRoot = document.documentElement;
+      const themeBtn = document.getElementById('loginThemeToggle');
+      const savedTheme = localStorage.getItem('ws-theme') || 'light';
+      htmlRoot.setAttribute('data-theme', savedTheme);
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const current = htmlRoot.getAttribute('data-theme');
+          const target = current === 'dark' ? 'light' : 'dark';
+          htmlRoot.setAttribute('data-theme', target);
+          localStorage.setItem('ws-theme', target);
+          showToast('Theme Changed', `Switched to ${target === 'dark' ? 'Dark' : 'Light'} appearance.`);
+        });
+      }
+
+      // 2. URL Parameters & State Initialization
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialTab = urlParams.get('tab');
+      const redirectUrl = urlParams.get('redirect') || 'index.html';
+      const oauthError = urlParams.get('error');
+      const isVerified = urlParams.get('verified');
+      const resetTokenParam = urlParams.get('token');
+
+      // UI Elements
+      const tabBtnSignIn = document.getElementById('tabBtnSignIn');
+      const tabBtnRegister = document.getElementById('tabBtnRegister');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const demoAccountsSection = document.getElementById('demoAccountsSection');
+      const loginMainHeading = document.getElementById('loginMainHeading');
+      const loginSubHeading = document.getElementById('loginSubHeading');
+      const loginAlert = document.getElementById('loginAlertBanner');
+
+      // Toast Notification Helper
+      function showToast(title, msg, isError = false) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'toast show';
+        const color = isError ? '#EF4444' : '#FA6400';
+        toast.innerHTML = `
+          <div style="font-weight:700; color:${color}; margin-bottom:2px;">${title}</div>
+          <div style="font-size:0.8rem; color:var(--saas-text-muted, #6B7280);">${msg}</div>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 300);
+        }, 3600);
+      }
+
+      function showAlert(type, msg) {
+        if (!loginAlert) return;
+        loginAlert.className = `login-alert-banner ${type}`;
+        loginAlert.innerHTML = `<span>${type === 'error' ? '⚠️' : (type === 'success' ? '✅' : 'ℹ️')}</span> <span>${msg}</span>`;
+        loginAlert.style.display = 'flex';
+      }
+
+      function clearAlert() {
+        if (loginAlert) {
+          loginAlert.style.display = 'none';
+          loginAlert.innerHTML = '';
+        }
+      }
+
+      // 3. Tab Switching
+      function switchTab(tab) {
+        clearAlert();
+        if (tab === 'register') {
+          tabBtnRegister.classList.add('active');
+          tabBtnSignIn.classList.remove('active');
+          loginForm.style.display = 'none';
+          registerForm.style.display = 'block';
+          if (demoAccountsSection) demoAccountsSection.style.display = 'none';
+          loginMainHeading.textContent = 'Create your WorkSphere Account';
+          loginSubHeading.textContent = 'Join your team in tracking sprints, documents, and engineering metrics.';
+        } else {
+          tabBtnSignIn.classList.add('active');
+          tabBtnRegister.classList.remove('active');
+          loginForm.style.display = 'block';
+          registerForm.style.display = 'none';
+          if (demoAccountsSection) demoAccountsSection.style.display = 'block';
+          loginMainHeading.textContent = 'Sign in to WorkSphere';
+          loginSubHeading.textContent = 'Track agile projects, collaborate across spaces, and power your sprint workflow.';
+        }
+      }
+
+      if (tabBtnSignIn) tabBtnSignIn.addEventListener('click', () => switchTab('signin'));
+      if (tabBtnRegister) tabBtnRegister.addEventListener('click', () => switchTab('register'));
+
+      if (initialTab === 'register') {
+        switchTab('register');
+      }
+
+      // Handle OAuth error callbacks from URL
+      if (oauthError) {
+        if (oauthError === 'github_cancelled') {
+          showAlert('info', 'GitHub authorization was cancelled. You can sign in using your email &amp; password.');
+        } else if (oauthError === 'github_not_configured') {
+          openOAuthInfoModal('github');
+        } else if (oauthError.includes('not_configured')) {
+          showAlert('info', 'The requested OAuth provider is not configured yet. Please configure credentials in .env or sign in with your password.');
+        } else {
+          showAlert('error', `Authentication Notice: ${oauthError.replace(/_/g, ' ')}`);
+        }
+      }
+
+      if (isVerified) {
+        showAlert('success', 'Your email address has been verified! You can now sign in.');
+      }
+
+      // Handle password reset token from URL
+      if (initialTab === 'reset' && resetTokenParam) {
+        openResetPasswordModal(resetTokenParam);
+      }
+
+      // 4. Password Visibility Toggles
+      function bindPwdToggle(toggleBtnId, inputId) {
+        const toggleBtn = document.getElementById(toggleBtnId);
+        const input = document.getElementById(inputId);
+        if (toggleBtn && input) {
+          toggleBtn.addEventListener('click', () => {
+            const isPwd = input.type === 'password';
+            input.type = isPwd ? 'text' : 'password';
+            toggleBtn.textContent = isPwd ? '🙈' : '👁';
+          });
+        }
+      }
+      bindPwdToggle('pwdToggleBtn', 'loginPassword');
+      bindPwdToggle('regPwdToggleBtn', 'regPassword');
+      bindPwdToggle('regConfirmPwdToggleBtn', 'regConfirmPassword');
+
+      // 5. Load Actual Database Members for Member Cards (Fills email, requires password verification)
+      async function loadDatabaseMemberCards() {
+        try {
+          const res = await fetch('/api/auth/organization-members');
+          const data = await res.json();
+          if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+            const grid = document.getElementById('orgMembersGrid');
+            if (!grid) return;
+            grid.innerHTML = data.data.map(m => `
+              <button type="button" class="login-member-btn" data-member-email="${m.email}" data-member-name="${m.name}" title="Select ${m.name}">
+                <div class="login-member-avatar" style="background: ${m.avatarColor || '#FA6400'};">${m.initials || 'WS'}</div>
+                <div class="login-member-meta">
+                  <span class="login-member-name">${m.name}</span>
+                  <span class="login-member-role">${m.jobTitle || m.role}</span>
+                </div>
+              </button>
+            `).join('');
+
+            bindMemberCards();
+          }
+        } catch (e) {
+          console.warn('Organization members fetch notice:', e.message);
+          bindMemberCards();
+        }
+      }
+
+      function bindMemberCards() {
+        document.querySelectorAll('.login-member-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const email = btn.getAttribute('data-member-email');
+            const name = btn.getAttribute('data-member-name');
+            const emailInput = document.getElementById('loginEmail');
+            const passwordInput = document.getElementById('loginPassword');
+
+            if (emailInput && email) {
+              emailInput.value = email;
+            }
+            if (passwordInput) {
+              passwordInput.value = '';
+              passwordInput.focus();
+            }
+            showToast(`Selected ${name}`, 'Please enter your password to sign in securely.');
+          });
+        });
+      }
+
+      await loadDatabaseMemberCards();
+
+      // 6. Check Available OAuth Providers
+      let availableProviders = { github: false, google: false, microsoft: false, slack: false };
+      try {
+        const provRes = await fetch('/api/auth/providers');
+        const provData = await provRes.json();
+        if (provData.success && provData.data) {
+          availableProviders = provData.data;
+        }
+      } catch (_) {}
+
+      // 7. Sign In Form Submit
+      if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          clearAlert();
+
+          const emailInput = document.getElementById('loginEmail');
+          const pwdInput = document.getElementById('loginPassword');
+          const rememberCheck = document.getElementById('rememberMeCheck');
+          const submitBtn = document.getElementById('loginSubmitBtn');
+
+          const email = emailInput.value.trim();
+          const password = pwdInput.value;
+          const rememberMe = rememberCheck ? rememberCheck.checked : true;
+
+          // Input validation
+          if (!email || !email.includes('@')) {
+            showAlert('error', 'Please enter a valid work email address.');
+            emailInput.focus();
+            return;
+          }
+
+          if (!password) {
+            showAlert('error', 'Please enter your account password.');
+            pwdInput.focus();
+            return;
+          }
+
+          // Loading state & duplicate submission lock
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `
+            <svg style="animation:spin 1s linear infinite; width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-linecap="round"></circle>
+            </svg>
+            <span>Verifying credentials...</span>
+          `;
+
+          try {
+            const res = await fetch('/api/auth/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify({ email, password, rememberMe })
+            });
+
+            const result = await res.json();
+
+            if (result.success && result.data && result.data.tokens) {
+              // Store user context in localStorage
+              localStorage.setItem('worksphere_access_token', result.data.tokens.accessToken);
+              localStorage.setItem('worksphere_refresh_token', result.data.tokens.refreshToken);
+              localStorage.setItem('worksphere_user', JSON.stringify(result.data.user));
+              localStorage.setItem('worksphere_active_user_id', result.data.user.id.replace('usr_', ''));
+
+              showAlert('success', `Welcome back, ${result.data.user.name}! Redirecting to workspace...`);
+              showToast('Login Successful 🎉', `Signed in as ${result.data.user.name}.`);
+
+              setTimeout(() => {
+                window.location.href = redirectUrl;
+              }, 400);
+              return;
+            } else {
+              const msg = (result.error && result.error.message) || 'Authentication failed. Please verify your credentials.';
+              showAlert('error', msg);
+              showToast('Authentication Notice', msg, true);
+            }
+          } catch (err) {
+            showAlert('error', 'Unable to reach the authentication server. Please check your network connection.');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<span>Sign In to Workspace &rarr;</span>`;
+          }
+        });
+      }
+
+      // 8. Create Account Form Submit
+      if (registerForm) {
+        registerForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          clearAlert();
+
+          const nameInput = document.getElementById('regName');
+          const emailInput = document.getElementById('regWorkEmail');
+          const orgInput = document.getElementById('regOrgName');
+          const jobInput = document.getElementById('regJobTitle');
+          const pwdInput = document.getElementById('regPassword');
+          const confirmPwdInput = document.getElementById('regConfirmPassword');
+          const submitBtn = document.getElementById('regSubmitBtn');
+
+          const name = nameInput.value.trim();
+          const email = emailInput.value.trim();
+          const organizationName = orgInput ? orgInput.value.trim() : '';
+          const jobTitle = jobInput ? jobInput.value.trim() : 'Software Engineer';
+          const password = pwdInput.value;
+          const confirmPassword = confirmPwdInput.value;
+
+          // Input Validation
+          if (name.length < 2) {
+            showAlert('error', 'Full name must be at least 2 characters.');
+            nameInput.focus();
+            return;
+          }
+
+          if (!email || !email.includes('@')) {
+            showAlert('error', 'Please enter a valid work email address.');
+            emailInput.focus();
+            return;
+          }
+
+          if (password.length < 8) {
+            showAlert('error', 'Password must be at least 8 characters long.');
+            pwdInput.focus();
+            return;
+          }
+
+          if (!/(?=.*[A-Za-z])(?=.*d)/.test(password)) {
+            showAlert('error', 'Password must contain at least one letter and one number.');
+            pwdInput.focus();
+            return;
+          }
+
+          if (password !== confirmPassword) {
+            showAlert('error', 'Passwords do not match. Please re-enter.');
+            confirmPwdInput.focus();
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `
+            <svg style="animation:spin 1s linear infinite; width:16px; height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-linecap="round"></circle>
+            </svg>
+            <span>Creating account...</span>
+          `;
+
+          try {
+            const res = await fetch('/api/auth/register', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify({
+                name,
+                email,
+                organizationName: organizationName || undefined,
+                jobTitle: jobTitle || undefined,
+                password,
+                confirmPassword
+              })
+            });
+
+            const result = await res.json();
+
+            if (result.success && result.data) {
+              localStorage.setItem('worksphere_access_token', result.data.tokens.accessToken);
+              localStorage.setItem('worksphere_refresh_token', result.data.tokens.refreshToken);
+              localStorage.setItem('worksphere_user', JSON.stringify(result.data.user));
+              localStorage.setItem('worksphere_active_user_id', result.data.user.id.replace('usr_', ''));
+
+              showAlert('success', 'Account created successfully! Launching your WorkSphere workspace...');
+              showToast('Account Created 🎉', `Welcome to WorkSphere, ${name}!`);
+
+              setTimeout(() => {
+                window.location.href = redirectUrl;
+              }, 500);
+              return;
+            } else {
+              const msg = (result.error && result.error.message) || 'Registration failed.';
+              showAlert('error', msg);
+              showToast('Registration Error', msg, true);
+            }
+          } catch (err) {
+            showAlert('error', 'Could not complete registration. Please check your network.');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<span>Create Account &amp; Launch &rarr;</span>`;
+          }
+        });
+      }
+
+      // 9. SSO Social Buttons Handlers - Simple & User-Friendly Sign In
+      document.querySelectorAll('[data-sso]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const provider = btn.getAttribute('data-sso');
+
+          if (provider === 'github' && availableProviders.github) {
+            window.location.href = '/api/auth/github';
+            return;
+          }
+          if (provider === 'google' && availableProviders.google) {
+            window.location.href = '/api/auth/google';
+            return;
+          }
+          if (provider === 'microsoft' && availableProviders.microsoft) {
+            window.location.href = '/api/auth/microsoft';
+            return;
+          }
+          if (provider === 'slack' && availableProviders.slack) {
+            window.location.href = '/api/auth/slack';
+            return;
+          }
+
+          openSsoModal(provider);
+        });
+      });
+
+      // 10. Dialog Modal Helpers (SSO Quick Login & Password Reset)
+      const dialogModal = document.getElementById('authDialogModal');
+      const dialogBody = document.getElementById('authDialogBody');
+      const closeDialogBtn = document.getElementById('closeAuthDialogBtn');
+
+      function closeDialog() {
+        if (dialogModal) dialogModal.style.display = 'none';
+      }
+
+      if (closeDialogBtn) closeDialogBtn.addEventListener('click', closeDialog);
+      if (dialogModal) {
+        dialogModal.addEventListener('click', (e) => {
+          if (e.target === dialogModal) closeDialog();
+        });
+      }
+
+      function openSsoModal(provider) {
+        const meta = {
+          google: {
+            title: 'Google Workspace',
+            actionText: 'Continue with Google',
+            icon: `<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.24v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.24C.45 8.16 0 9.98 0 12c0 2.02.45 3.84 1.24 5.42l4.04-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.24 6.58l4.04 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>`,
+            placeholder: 'your.name@gmail.com',
+            quickAccount: {
+              email: 'admin@chickmakers.com',
+              name: 'shashank',
+              initials: 'S',
+              avatarColor: '#FA6400'
+            }
+          },
+          microsoft: {
+            title: 'Microsoft 365',
+            actionText: 'Continue with Microsoft',
+            icon: `<svg viewBox="0 0 24 24" width="26" height="26"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M13 1h10v10H13z"/><path fill="#00A4EF" d="M1 13h10v10H1z"/><path fill="#FFB900" d="M13 13h10v10H13z"/></svg>`,
+            placeholder: 'your.name@company.com',
+            quickAccount: {
+              email: 'admin@chickmakers.com',
+              name: 'shashank',
+              initials: 'S',
+              avatarColor: '#FA6400'
+            }
+          },
+          github: {
+            title: 'GitHub SSO',
+            actionText: 'Continue with GitHub',
+            icon: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`,
+            placeholder: 'your.username@github.com',
+            quickAccount: {
+              email: 'yash@worksphere.io',
+              name: 'Yash Pandey',
+              initials: 'YP',
+              avatarColor: '#0C66E4'
+            }
+          },
+          slack: {
+            title: 'Slack Enterprise',
+            actionText: 'Continue with Slack',
+            icon: `<svg viewBox="0 0 24 24" width="26" height="26"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.527 2.527 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>`,
+            placeholder: 'your.name@company.slack.com',
+            quickAccount: {
+              email: 'admin@chickmakers.com',
+              name: 'shashank',
+              initials: 'S',
+              avatarColor: '#FA6400'
+            }
+          }
+        };
+
+        const p = meta[provider] || meta.google;
+
+        dialogBody.innerHTML = `
+          <div style="text-align: center; margin-bottom: 20px;">
+            <div style="width: 52px; height: 52px; border-radius: 16px; background: rgba(250, 100, 0, 0.08); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+              ${p.icon}
+            </div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 6px 0; color: var(--saas-text-heading, #111827);">Sign in with ${p.title}</h3>
+            <p style="font-size: 0.85rem; color: var(--saas-text-muted, #6B7280); margin: 0;">Instant single sign-on to your WorkSphere agile workspace.</p>
+          </div>
+
+          <div id="ssoModalAlert" style="display: none; padding: 10px 14px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 14px;"></div>
+
+          ${p.quickAccount ? `
+            <div style="margin-bottom: 14px;">
+              <button type="button" class="sso-quick-btn" id="ssoQuickBtn" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--saas-surface-subtle, #F8FAFC); border: 1px solid var(--saas-card-border, #E2E8F0); border-radius: 12px; cursor: pointer; text-align: left; transition: all 0.2s ease;">
+                <div style="width: 36px; height: 36px; border-radius: 50%; background: ${p.quickAccount.avatarColor}; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0;">
+                  ${p.quickAccount.initials}
+                </div>
+                <div style="flex: 1; min-width: 0;">
+                  <div style="font-size: 0.85rem; font-weight: 700; color: var(--saas-text-heading, #111827);">${p.quickAccount.name}</div>
+                  <div style="font-size: 0.76rem; color: var(--saas-text-muted, #6B7280); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">${p.quickAccount.email}</div>
+                </div>
+                <span style="font-size: 0.78rem; font-weight: 700; color: #FA6400; padding: 4px 8px; border-radius: 6px; background: rgba(250, 100, 0, 0.08);">1-Click &rarr;</span>
+              </button>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+              <div style="flex: 1; height: 1px; background: var(--saas-card-border, #E2E8F0);"></div>
+              <span style="font-size: 0.72rem; color: var(--saas-text-muted, #94A3B8); font-weight: 700;">OR ENTER YOUR EMAIL</span>
+              <div style="flex: 1; height: 1px; background: var(--saas-card-border, #E2E8F0);"></div>
+            </div>
+          ` : ''}
+
+          <form id="ssoInstantForm">
+            <div class="login-form-group" style="margin-bottom: 14px;">
+              <label class="login-label" for="ssoInputEmail" style="font-size: 0.8rem;">Your ${p.title} email</label>
+              <div class="login-input-wrap">
+                <input type="email" id="ssoInputEmail" class="login-input" placeholder="${p.placeholder}" value="" required style="font-size: 0.88rem;">
+              </div>
+            </div>
+            <button type="submit" class="login-submit-btn" id="ssoSubmitBtn" style="margin-top: 6px;">
+              <span>${p.actionText} &rarr;</span>
+            </button>
+          </form>
+        `;
+
+        dialogModal.style.display = 'flex';
+
+        const alertEl = document.getElementById('ssoModalAlert');
+        const submitBtn = document.getElementById('ssoSubmitBtn');
+        const emailInput = document.getElementById('ssoInputEmail');
+        const quickBtn = document.getElementById('ssoQuickBtn');
+
+        async function executeSsoLogin(emailToUse, nameToUse = '') {
+          if (!emailToUse) return;
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Signing in with ${p.title}...</span>`;
+          }
+          if (alertEl) alertEl.style.display = 'none';
+
+          try {
+            const res = await fetch('/api/auth/sso', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify({
+                provider,
+                email: emailToUse,
+                name: nameToUse
+              })
+            });
+            const data = await res.json();
+
+            if (res.ok && data.success && data.data) {
+              if (alertEl) {
+                alertEl.style.display = 'block';
+                alertEl.style.background = 'rgba(16, 185, 129, 0.1)';
+                alertEl.style.color = '#059669';
+                alertEl.style.border = '1px solid rgba(16, 185, 129, 0.3)';
+                alertEl.innerHTML = `✅ Signed in successfully! Launching workspace...`;
+              }
+              localStorage.setItem('worksphere_access_token', data.data.tokens.accessToken);
+              localStorage.setItem('worksphere_refresh_token', data.data.tokens.refreshToken);
+              localStorage.setItem('worksphere_user', JSON.stringify(data.data.user));
+              localStorage.setItem('worksphere_active_user_id', data.data.user.id.replace('usr_', ''));
+
+              setTimeout(() => {
+                const params = new URLSearchParams(window.location.search);
+                const redirect = params.get('redirect') || 'index.html';
+                window.location.href = redirect;
+              }, 400);
+            } else {
+              if (alertEl) {
+                alertEl.style.display = 'block';
+                alertEl.style.background = 'rgba(239, 68, 68, 0.1)';
+                alertEl.style.color = '#DC2626';
+                alertEl.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+                alertEl.textContent = data.error?.message || 'Authentication failed. Please try again.';
+              }
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>${p.actionText} &rarr;</span>`;
+              }
+            }
+          } catch (err) {
+            if (alertEl) {
+              alertEl.style.display = 'block';
+              alertEl.style.background = 'rgba(239, 68, 68, 0.1)';
+              alertEl.style.color = '#DC2626';
+              alertEl.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+              alertEl.textContent = err.message || 'Network error connecting to authentication service.';
+            }
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = `<span>${p.actionText} &rarr;</span>`;
+            }
+          }
+        }
+
+        if (quickBtn && p.quickAccount) {
+          quickBtn.addEventListener('click', () => {
+            executeSsoLogin(p.quickAccount.email, p.quickAccount.name);
+          });
+        }
+
+        const instantForm = document.getElementById('ssoInstantForm');
+        if (instantForm) {
+          instantForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = emailInput?.value.trim();
+            executeSsoLogin(email);
+          });
+        }
+      }
+
+      // 11. Forgot Password Flow
+      const forgotLink = document.getElementById('loginForgotLink');
+      if (forgotLink) {
+        forgotLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          openForgotPasswordModal();
+        });
+      }
+
+      function openForgotPasswordModal() {
+        const currentEmail = document.getElementById('loginEmail')?.value.trim() || '';
+
+        dialogBody.innerHTML = `
+          <div style="text-align: center; margin-bottom: 20px;">
+            <div style="width: 48px; height: 48px; border-radius: 14px; background: rgba(250, 100, 0, 0.12); color: #FA6400; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 12px;">✉️</div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 6px 0; color: var(--saas-text-heading, #111827);">Reset Your Password</h3>
+            <p style="font-size: 0.85rem; color: var(--saas-text-muted, #6B7280); margin: 0;">Enter your work email address and we'll send you a password reset link.</p>
+          </div>
+          <div class="login-alert-banner" id="modalAlertBanner" style="margin-bottom: 14px;"></div>
+          <form id="forgotPassForm">
+            <div class="login-form-group">
+              <label class="login-label" for="forgotEmail">Work Email</label>
+              <div class="login-input-wrap">
+                <input type="email" id="forgotEmail" class="login-input" placeholder="name@company.com" value="${currentEmail}" required>
+              </div>
+            </div>
+            <button type="submit" class="login-submit-btn" id="forgotSubmitBtn">
+              <span>Send Reset Instructions &rarr;</span>
+            </button>
+          </form>
+        `;
+
+        dialogModal.style.display = 'flex';
+
+        const form = document.getElementById('forgotPassForm');
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const email = document.getElementById('forgotEmail').value.trim();
+          const btn = document.getElementById('forgotSubmitBtn');
+          const alert = document.getElementById('modalAlertBanner');
+
+          btn.disabled = true;
+          btn.innerHTML = '<span>Sending...</span>';
+
+          try {
+            const res = await fetch('/api/auth/forgot-password', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email })
+            });
+            const data = await res.json();
+
+            alert.className = 'login-alert-banner success';
+            alert.style.display = 'flex';
+            alert.innerHTML = `<span>✅</span> <span>${data.message}</span>`;
+
+            // If token returned in development mode, provide direct test link
+            if (data.resetToken) {
+              const testLink = `/login.html?tab=reset&token=${data.resetToken}`;
+              alert.innerHTML += `
+                <div style="margin-top: 8px; font-size: 0.78rem;">
+                  <strong>Dev Reset Link:</strong> <a href="${testLink}" style="color:#FA6400; text-decoration:underline;">Click to set new password now &rarr;</a>
+                </div>
+              `;
+            }
+          } catch (err) {
+            alert.className = 'login-alert-banner error';
+            alert.style.display = 'flex';
+            alert.innerHTML = '<span>⚠️</span> <span>Unable to send reset instructions. Please try again.</span>';
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<span>Send Reset Instructions &rarr;</span>';
+          }
+        });
+      }
+
+      function openResetPasswordModal(token) {
+        dialogBody.innerHTML = `
+          <div style="text-align: center; margin-bottom: 20px;">
+            <div style="width: 48px; height: 48px; border-radius: 14px; background: rgba(250, 100, 0, 0.12); color: #FA6400; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 12px;">🔑</div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 6px 0; color: var(--saas-text-heading, #111827);">Set New Password</h3>
+            <p style="font-size: 0.85rem; color: var(--saas-text-muted, #6B7280); margin: 0;">Create a secure password (minimum 8 characters, letters &amp; numbers).</p>
+          </div>
+          <div class="login-alert-banner" id="resetModalAlert" style="margin-bottom: 14px;"></div>
+          <form id="resetPassForm">
+            <div class="login-form-group">
+              <label class="login-label" for="newPassword">New Password</label>
+              <div class="login-input-wrap">
+                <input type="password" id="newPassword" class="login-input" placeholder="Enter new password" required autocomplete="new-password">
+              </div>
+            </div>
+            <div class="login-form-group">
+              <label class="login-label" for="confirmNewPassword">Confirm New Password</label>
+              <div class="login-input-wrap">
+                <input type="password" id="confirmNewPassword" class="login-input" placeholder="Re-enter new password" required autocomplete="new-password">
+              </div>
+            </div>
+            <button type="submit" class="login-submit-btn" id="resetSubmitBtn">
+              <span>Update Password &rarr;</span>
+            </button>
+          </form>
+        `;
+
+        dialogModal.style.display = 'flex';
+
+        const form = document.getElementById('resetPassForm');
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const newPassword = document.getElementById('newPassword').value;
+          const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+          const alert = document.getElementById('resetModalAlert');
+          const btn = document.getElementById('resetSubmitBtn');
+
+          if (newPassword.length < 8) {
+            alert.className = 'login-alert-banner error';
+            alert.style.display = 'flex';
+            alert.textContent = 'Password must be at least 8 characters long.';
+            return;
+          }
+
+          if (!/(?=.*[A-Za-z])(?=.*d)/.test(newPassword)) {
+            alert.className = 'login-alert-banner error';
+            alert.style.display = 'flex';
+            alert.textContent = 'Password must contain at least one letter and one number.';
+            return;
+          }
+
+          if (newPassword !== confirmNewPassword) {
+            alert.className = 'login-alert-banner error';
+            alert.style.display = 'flex';
+            alert.textContent = 'Passwords do not match.';
+            return;
+          }
+
+          btn.disabled = true;
+          btn.innerHTML = '<span>Updating password...</span>';
+
+          try {
+            const res = await fetch('/api/auth/reset-password', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ token, newPassword })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+              alert.className = 'login-alert-banner success';
+              alert.style.display = 'flex';
+              alert.innerHTML = '<span>✅</span> <span>Password updated successfully! Redirecting to sign in...</span>';
+              setTimeout(() => {
+                closeDialog();
+                switchTab('signin');
+                showAlert('success', 'Your password has been reset. Please sign in with your new credentials.');
+              }, 1200);
+            } else {
+              alert.className = 'login-alert-banner error';
+              alert.style.display = 'flex';
+              alert.innerHTML = `<span>⚠️</span> <span>${(data.error && data.error.message) || 'Reset failed.'}</span>`;
+            }
+          } catch (err) {
+            alert.className = 'login-alert-banner error';
+            alert.style.display = 'flex';
+            alert.textContent = 'Unable to reach the server. Please try again.';
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<span>Update Password &rarr;</span>';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

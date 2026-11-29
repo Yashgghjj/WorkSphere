@@ -1,0 +1,14 @@
+{
+  "name": "worksphere-saas",
+  "version": "2.0.0",
+  "description": "WorkSphere - Modern SaaS Project & Sprint Tracking Dashboard with Jira Cloud Workspace",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["saas", "dashboard", "jira", "sprint-tracking", "bento-ui"],
+  "author": "Yash Pandey",
+  "license": "ISC"
+}
+

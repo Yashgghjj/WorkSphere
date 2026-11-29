@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkSphere | Modern SaaS Project &amp; Sprint Tracking Dashboard</title>
+  <meta name="description" content="Minimal, elegant, professional SaaS Project Tracking Management Dashboard inspired by modern Bento Grid interfaces.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <link rel="stylesheet" href="styles.css?v=20261118_sso">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       MODERN SAAS DASHBOARD INTERFACE (Inspired by % Ember & Bento SAAS Design)
+       ========================================================================== -->
+  <div id="saasDashboardView" class="saas-app-wrapper">
+    <!-- Ambient Pastel Glow Highlights -->
+    <div class="saas-ambient-glow saas-glow-top-left"></div>
+    <div class="saas-ambient-glow saas-glow-bottom-left"></div>
+
+    <!-- Floating Left Pill Dock (Sidebar matching reference image 1) -->
+    <aside class="saas-floating-dock" id="saasFloatingDock" aria-label="Quick Navigation Dock">
+      <button class="saas-dock-btn active" data-nav="dashboard" data-tooltip="Dashboard" title="Dashboard">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </button>
+      <button class="saas-dock-btn" data-nav="projects" data-tooltip="Projects" title="Projects">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      </button>
+      <button class="saas-dock-btn" data-nav="tasks" data-tooltip="Tasks &amp; Action Items" title="Tasks">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+      </button>
+      <button class="saas-dock-btn" data-nav="schedule" data-tooltip="Schedule &amp; Deadlines" title="Schedule">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+      </button>
+      <button class="saas-dock-btn" data-nav="analytics" data-tooltip="Project Analytics" title="Analytics">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+      </button>
+      <button class="saas-dock-btn" data-nav="team" data-tooltip="Team Directory" title="Team">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      </button>
+      <div class="saas-dock-sep"></div>
+      <a href="jira.html?tab=workedon" target="_blank" class="saas-dock-btn" data-tooltip="Jira Cloud (For you)" title="Open Jira Cloud in New Tab" style="color: #0C66E4;">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#0C66E4" d="M11.53 2c0 2.4-1.97 4.35-4.4 4.35H4.8v2.33h2.33c3.68 0 6.67-2.98 6.67-6.68V2h-2.27zm0 6.67c0 2.4-1.97 4.35-4.4 4.35H4.8v2.33h2.33c3.68 0 6.67-2.98 6.67-6.68V8.67h-2.27zm0 6.66c0 2.4-1.97 4.35-4.4 4.35H4.8v2.32h2.33c3.68 0 6.67-2.98 6.67-6.67v-0.03v2.35"/></svg>
+      </a>
+      <button class="saas-dock-btn" id="dockBtnCreate" data-tooltip="+ Create Task / Project" title="Create Issue">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+      </button>
+      <button class="saas-dock-btn" id="dockThemeToggle" data-tooltip="Toggle Dark/Light Mode" title="Toggle Theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+      </button>
+    </aside>
+
+    <!-- Top Navigation Bar (Inspired by % Ember Reference) -->
+    <header class="saas-top-navbar" id="saasTopNav">
+      <div class="saas-nav-left">
+        <!-- Logo Pill Capsule -->
+        <a href="index.html" class="saas-brand-pill" aria-label="WorkSphere SaaS">
+          <div class="saas-brand-icon-box">%</div>
+          <span class="saas-brand-text">Work<span style="color:var(--saas-primary);">Sphere</span></span>
+        </a>
+
+        <!-- Main Nav Pill Capsule -->
+        <nav class="saas-nav-pill-container" id="saasNavPillContainer">
+          <button class="saas-nav-pill-item active" data-nav="dashboard">Dashboard</button>
+          <button class="saas-nav-pill-item" data-nav="projects">Projects</button>
+          <button class="saas-nav-pill-item" data-nav="clients">Clients</button>
+          <button class="saas-nav-pill-item" data-nav="tasks">Tasks</button>
+          <button class="saas-nav-pill-item" data-nav="reports">Reports</button>
+          <button class="saas-nav-pill-item" data-nav="settings">Settings</button>
+        </nav>
+      </div>
+
+      <!-- Right Utility Controls -->
+      <div class="saas-top-actions">
+        <!-- Search Trigger Circle Button -->
+        <button class="saas-circle-btn" id="openSearchBtn" title="Quick Search (Ctrl + K)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        </button>
+
+        <!-- Notification Bell Circle Button -->
+        <button class="saas-circle-btn" id="saasNotificationsBtn" title="3 Recent Notifications">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span class="saas-badge-dot"></span>
+        </button>
+
+        <!-- Settings Cog Circle Button -->
+        <button class="saas-circle-btn" id="saasSettingsBtn" title="Workspace Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </button>
+
+        <!-- Direct Jira Cloud Launch Capsule -->
+        <a href="jira.html?tab=workedon" target="_blank" class="saas-circle-btn" id="navBtnQuickJira" title="Open Jira Cloud (For you) on Next Page" style="border-color:#0C66E4; color:#0C66E4;">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#0C66E4" d="M11.53 2c0 2.4-1.97 4.35-4.4 4.35H4.8v2.33h2.33c3.68 0 6.67-2.98 6.67-6.68V2h-2.27zm0 6.67c0 2.4-1.97 4.35-4.4 4.35H4.8v2.33h2.33c3.68 0 6.67-2.98 6.67-6.68V8.67h-2.27zm0 6.66c0 2.4-1.97 4.35-4.4 4.35H4.8v2.32h2.33c3.68 0 6.67-2.98 6.67-6.67v-0.03v2.35"/></svg>
+        </a>
+
+        <!-- Logged Out Auth Controls -->
+        <div id="authLoggedOut" style="display: none; align-items: center; gap: 8px;">
+          <a href="login.html" class="btn btn-outline btn-sm" id="navBtnLogin" style="border-radius: var(--saas-radius-pill); padding: 7px 16px; font-weight: 700; text-decoration: none;">Log In</a>
+          <a href="login.html?tab=register" class="btn btn-primary btn-sm" id="navBtnRegister" style="border-radius: var(--saas-radius-pill); padding: 7px 18px; font-weight: 700; text-decoration: none;">Sign Up</a>
+        </div>
+
+        <!-- User Profile Nav Capsule (Logged In State) -->
+        <div class="saas-user-capsule-wrap" id="authLoggedIn" style="position: relative; display: flex; align-items: center; gap: 8px;">
+          <button class="saas-user-capsule-btn" id="userCapsuleBtn" title="View Profile &amp; Tasks Database" aria-haspopup="true" aria-expanded="false">
+            <div class="saas-user-avatar" id="capsuleAvatar">YP</div>
+            <div class="saas-user-meta">
+              <span class="saas-user-name" id="capsuleName">Yash Pandey</span>
+              <span class="saas-user-role" id="capsuleRole">👑 Lead Architect</span>
+            </div>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="margin-left: 4px;"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+
+          <!-- Direct 1-Click Navbar Sign Out Button -->
+          <button class="nav-direct-signout-btn" id="navDirectSignOutBtn" title="Sign Out of WorkSphere">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+            <span>Sign Out</span>
+          </button>
+
+          <!-- User Profile Dropdown Menu -->
+          <div class="user-dropdown-menu" id="userDropdownMenu" style="position: absolute; top: calc(100% + 8px); right: 0; min-width: 320px; z-index: 1000;">
+            <div class="dropdown-user-banner">
+              <div class="dropdown-user-avatar-wrap">
+                <div class="dropdown-avatar-lg" id="dropdownAvatar">YP</div>
+                <span class="online-indicator-lg"></span>
+              </div>
+              <div class="dropdown-user-info">
+                <h4 id="dropdownName">Yash Pandey</h4>
+                <span class="dropdown-email" id="dropdownEmail">yash@worksphere.io</span>
+                <span class="dropdown-role-badge" id="dropdownRole">👑 Lead Architect</span>
+              </div>
+            </div>
+
+            <div class="dropdown-quick-stats">
+              <div class="qstat-box">
+                <span class="qstat-num text-orange" id="dropCountAssigned">4</span>
+                <span class="qstat-label">Assigned</span>
+              </div>
+              <div class="qstat-box">
+                <span class="qstat-num text-blue" id="dropCountDelegated">6</span>
+                <span class="qstat-label">Delegated</span>
+              </div>
+              <div class="qstat-box">
+                <span class="qstat-num text-green" id="dropCountDone">2</span>
+                <span class="qstat-label">Done</span>
+              </div>
+            </div>
+
+            <div class="dropdown-links-list">
+              <button class="dropdown-link-btn" id="dropdownBtnProfile">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span>My Profile &amp; Tasks</span>
+                <span class="badge-mini" id="dropBadgeTaskCount">4</span>
+              </button>
+
+              <button class="dropdown-link-btn" id="dropdownBtnAssignTask">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span>Assign New Task</span>
+              </button>
+
+              <button class="dropdown-link-btn" id="dropdownBtnTeamDirectory">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                <span>Team Directory</span>
+              </button>
+
+              <a href="jira.html?tab=workedon" target="_blank" class="dropdown-link-btn" style="text-decoration:none;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="#0C66E4"><path d="M11.53 2c0 2.4-1.97 4.35-4.4 4.35H4.8v2.33h2.33c3.68 0 6.67-2.98 6.67-6.68V2h-2.27zm0 6.67c0 2.4-1.97 4.35-4.4 4.35H4.8v2.33h2.33c3.68 0 6.67-2.98 6.67-6.68V8.67h-2.27zm0 6.66c0 2.4-1.97 4.35-4.4 4.35H4.8v2.32h2.33c3.68 0 6.67-2.98 6.67-6.67v-0.03v2.35"/></svg>
+                <span>Jira Cloud Workspace</span>
+              </a>
+
+
+              <div class="dropdown-sep"></div>
+
+              <button class="dropdown-link-btn text-danger" id="dropdownBtnSignOut">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+                <span>Sign Out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Body Canvas -->
+    <main class="saas-main-container">
+      <!-- Welcome Header & Search Row -->
+      <section class="saas-dashboard-header">
+        <div class="saas-header-left">
+          <div class="saas-page-title-row">
+            <h1 class="saas-page-title">Dashboard</h1>
+          </div>
+          <!-- Live Real-time Search Bar -->
+          <div class="saas-search-input-wrap">
+            <input type="text" id="saasDashboardSearch" class="saas-search-input" placeholder="Search something...">
+            <button class="saas-search-circle-btn" id="saasSearchTrigger" title="Search">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Live Header Statistics Pills (Matching % Ember) -->
+        <div class="saas-header-stat-pills" id="saasHeaderStats">
+          <div class="saas-stat-item-capsule">
+            <span class="saas-stat-item-label">Total Projects</span>
+            <div class="saas-stat-item-value-row">
+              <span class="saas-stat-item-num" id="statTotalProjects">12</span>
+              <span class="saas-growth-pill positive">+12%</span>
+            </div>
+          </div>
+
+          <div class="saas-stat-item-capsule">
+            <span class="saas-stat-item-label">Active Projects</span>
+            <div class="saas-stat-item-value-row">
+              <span class="saas-stat-item-num" id="statActiveProjects">8</span>
+              <span class="saas-growth-pill positive">+8%</span>
+            </div>
+          </div>
+
+          <div class="saas-stat-item-capsule">
+            <span class="saas-stat-item-label">Completed Projects</span>
+            <div class="saas-stat-item-value-row">
+              <span class="saas-stat-item-num" id="statCompletedProjects">4</span>
+              <span class="saas-growth-pill positive">+25%</span>
+            </div>
+          </div>
+
+          <div class="saas-stat-item-capsule">
+            <span class="saas-stat-item-label">Total Clients</span>
+            <div class="saas-stat-item-value-row">
+              <span class="saas-stat-item-num" id="statTotalClients">593</span>
+              <span class="saas-growth-pill negative">-5%</span>
+            </div>
+          </div>
+
+          <div class="saas-stat-item-capsule">
+            <span class="saas-stat-item-label">Pending Tasks</span>
+            <div class="saas-stat-item-value-row">
+              <span class="saas-stat-item-num" id="statPendingTasks">14</span>
+              <span class="saas-growth-pill neutral">+6%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           BENTO GRID ARCHITECTURE (Matching Reference Images 1 & 2)
+           ====================================================================== -->
+      <section class="saas-bento-grid">
+
+        <!-- CARD 1: Integrations Tools & Velocity Speedometer (col-span-4) -->
+        <div class="saas-card col-span-4" id="cardIntegrations">
+          <div class="saas-card-header">
+            <div>
+              <h3 class="saas-card-title">Integrations Tools</h3>
+              <div class="saas-card-subtitle">Sprint response velocity &amp; connected tools</div>
+            </div>
+            <button class="saas-card-action-icon" id="btnRefreshIntegrations" title="Sync integrations">+</button>
+          </div>
+
+          <!-- Speedometer Gauge Meter -->
+          <div class="saas-gauge-box">
+            <svg viewBox="0 0 200 110" class="saas-speedometer-svg">
+              <!-- Background Arc -->
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(232, 235, 242, 0.9)" stroke-width="18" stroke-linecap="round"/>
+              <!-- Active Progress Arc -->
+              <path d="M 20 100 A 80 80 0 0 1 155 45" fill="none" stroke="url(#orangeGradientGauge)" stroke-width="18" stroke-linecap="round"/>
+              <!-- Gauge Needle Center Pin -->
+              <circle cx="100" cy="100" r="8" fill="#181B1F"/>
+              <line x1="100" y1="100" x2="135" y2="48" stroke="#181B1F" stroke-width="4" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="orangeGradientGauge" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FF9E58"/>
+                  <stop offset="100%" stop-color="#FA6400"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="saas-gauge-meta">
+              <div class="saas-gauge-value" id="gaugeSpeedVal">368</div>
+              <div class="saas-gauge-label">
+                <span>⚡ Fast Velocity</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connected Tools Row -->
+          <div class="saas-integrations-row">
+            <div class="saas-integration-icons-list" id="saasIntegrationIconsList">
+              <div class="saas-tool-pill-icon" id="toolPillSlack" title="Slack Integration" style="cursor: pointer;">
+                <span style="font-size: 15px;">💬</span>
+                <span class="saas-tool-badge" id="toolBadgeSlack" style="display:none;">0</span>
+              </div>
+              <div class="saas-tool-pill-icon" id="toolPillGithub" title="GitHub Integration" style="cursor: pointer;">
+                <span style="font-size: 15px;">🐙</span>
+                <span class="saas-tool-badge" id="toolBadgeGithub" style="display:none;">0</span>
+              </div>
+              <div class="saas-tool-pill-icon" id="toolPillJira" title="Jira Cloud Integration" style="cursor: pointer;">
+                <span style="font-size: 15px;">🎯</span>
+                <span class="saas-tool-badge" id="toolBadgeJira" style="display:none;">0</span>
+              </div>
+              <div class="saas-tool-pill-icon" id="toolPillGoogle" title="Google Workspace Integration" style="cursor: pointer;">
+                <span style="font-size: 15px;">📅</span>
+                <span class="saas-tool-badge" id="toolBadgeGoogle" style="display:none;">0</span>
+              </div>
+            </div>
+            <a href="jira.html?tab=workedon" target="_blank" class="saas-tool-launch-jira" id="btnLaunchJira" title="Open connected Jira workspace">
+              <span>Launch Jira</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42L16.86 11H5v2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- CARD 2: Terracotta Orange Accent Card (Ember Reference) (col-span-3) -->
+        <div class="saas-card col-span-3 saas-terracotta-card" id="cardManageSprint">
+          <div class="saas-card-header">
+            <div>
+              <h3 class="saas-card-title">Manage Sprint</h3>
+              <div class="saas-card-subtitle" id="sprintCardSubtitle">Active delivery sprint 42</div>
+            </div>
+            <button class="saas-card-action-icon" id="btnSprintDetailsArrow" title="View Sprint Details & Sprints Hub" style="background: rgba(255,255,255,0.2); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer;">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+            </button>
+          </div>
+
+          <button class="saas-terracotta-action-btn" id="terracottaBtnNew">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            <span>+ Create New</span>
+          </button>
+
+          <div class="saas-terracotta-huge-num" id="sprintPointsCount">127</div>
+          <div class="saas-terracotta-subtext" id="sprintTrackSubtext">Average on Sprint 42 &bull; 94% on track</div>
+        </div>
+
+        <!-- CARD 3: Meeting Notes Card (col-span-2) -->
+        <div class="saas-card col-span-2" id="cardMeetingNotes">
+          <div class="saas-card-header">
+            <div>
+              <h3 class="saas-card-title">Meeting Notes</h3>
+              <div class="saas-card-subtitle">Sprint discussions</div>
+            </div>
+            <button class="saas-card-action-icon" id="btnAddNote" title="Add note">+</button>
+          </div>
+
+          <div class="saas-meeting-notes-preview" id="previewNoteCard" style="cursor: pointer;" title="Click to view & edit meeting notes">
+            <span class="saas-meeting-tag-pill">2h ago</span>
+            <div class="saas-meeting-title-sub">Brainstorming for Product Development</div>
+            <div class="saas-meeting-space-ref">
+              <span style="color:var(--saas-primary);">●</span>
+              <span>Billing System Integration</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4: Most Clients by Region (col-span-3) -->
+        <div class="saas-card col-span-3" id="cardClientsCountry">
+          <div class="saas-card-header">
+            <div>
+              <h3 class="saas-card-title">Most Clients by Region</h3>
+              <div class="saas-card-subtitle" id="clientsRegionSubtitle">Global delivery footprints</div>
+            </div>
+            <button class="saas-card-action-icon" id="btnClientsRegionArrow" title="View Regional Analytics" style="border:none; background:none; cursor:pointer;">↗</button>
+          </div>
+
+          <div class="saas-country-graphic-wrap" id="clientsRegionGraphicWrap" style="cursor: pointer;" title="Click to view client distribution">
+            <svg viewBox="0 0 240 100" class="saas-country-map-svg" id="clientsRegionSvg">
+              <path d="M 20 40 Q 50 20 90 50 T 170 30 T 230 60" fill="none" stroke="#D1D5DB" stroke-width="2" stroke-dasharray="4,4"/>
+              <circle cx="60" cy="45" r="4" fill="#FA6400"/>
+              <circle cx="120" cy="35" r="3" fill="#3B82F6"/>
+              <circle cx="180" cy="55" r="3" fill="#10B981"/>
+            </svg>
+            <div class="saas-country-floating-badge" id="clientsRegionFloatingBadge">
+              <span class="saas-country-flag" id="clientsRegionTopFlag">🇺🇸</span>
+              <span class="saas-country-count" id="clientsRegionTopCount">4</span>
+              <span class="saas-country-name" id="clientsRegionTopName">North America (57%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 5: Project Analytics (Dual-mode Chart) (col-span-8) -->
+        <div class="saas-card col-span-8" id="cardProjectAnalytics">
+          <div class="saas-card-header">
+            <div>
+              <h3 class="saas-card-title">Project Analytics &amp; Deals</h3>
+              <div class="saas-card-subtitle" id="chartCardSubtitle">Delivery velocity throughput &amp; deals velocity</div>
+            </div>
+
+            <!-- Chart Switcher Controls -->
+            <div class="saas-chart-controls-row">
+              <div class="saas-chart-tab-pills" id="chartTabPills">
+                <button class="saas-chart-tab-btn active" data-chart="bar">Deals (Bars)</button>
+                <button class="saas-chart-tab-btn" data-chart="line">Performance (Curve)</button>
+              </div>
+              <select class="saas-chart-dropdown" id="chartPeriodSelect">
+                <option value="7m">Last 7 months</option>
+                <option value="sprint">Sprint 42</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic SVG / Canvas Chart Canvas -->
+          <div class="saas-chart-container" id="saasAnalyticsChartContainer">
+            <!-- Rendered dynamically by JS -->
+          </div>
+
+          <!-- Chart Legend -->
+          <div class="saas-chart-legend">
+            <div class="saas-legend-item">
+              <span class="saas-legend-dot" style="background:#FA6400;"></span>
+              <span>Active Sprints (Deals)</span>
+            </div>
+            <div class="saas-legend-item">
+              <span class="saas-legend-dot" style="background:#3B82F6;"></span>
+              <span>Completed Points</span>
+            </div>
+            <div class="saas-legend-item">
+              <span class="saas-legend-dot" style="background:#8B5CF6;"></span>
+              <span>Projected Baseline</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 6: Upcoming Today's Meeting & Week Calendar (col-span-4) -->
+        <div class="saas-card col-span-4" id="cardMeetingCalendar">
+          <div class="saas-card-header">
+            <div>
+              <h3 class="saas-card-title">Schedule &amp; Deadlines</h3>
+              <div class="saas-card-subtitle" id="meetingCalendarSubTitle">November 2026</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="btn btn-primary btn-xs" id="btnOpenScheduleMeetingModal" title="Schedule &amp; Assign Meeting" style="border-radius:9999px; padding:4px 11px; font-size:0.75rem; font-weight:700; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span>+ Meeting</span>
+              </button>
+              <span class="saas-growth-pill positive" id="calendarCurrentMonthPill">Nov 2026</span>
+            </div>
+          </div>
+
+          <!-- Calendar Weekday Strip (dynamically populated by JS) -->
+          <div class="saas-calendar-strip" id="saasCalendarStrip">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Floating Dark Today's Meeting Card (Ember Reference) -->
+          <div class="saas-floating-dark-meeting-card" id="darkMeetingReminder">
+            <!-- Dynamically populated based on selected day and real database meetings -->
+          </div>
+        </div>
+
+        <!-- CARD 7: Recent Projects Table & Progress (col-span-8) -->
+        <div class="saas-card col-span-8" id="cardRecentProjects">
+          <div class="saas-card-header">
+            <div>
+              <h3 class="saas-card-title">Recent Projects</h3>
+              <div class="saas-card-subtitle">Active enterprise sprints, progress rates &amp; milestones</div>
+            </div>
+
+            <!-- Filter Chips -->
+            <div class="saas-projects-filter-bar" id="projectFilterBar">
+              <button class="saas-filter-pill-btn active" data-filter="all">All</button>
+              <button class="saas-filter-pill-btn" data-filter="active">Active</button>
+              <button class="saas-filter-pill-btn" data-filter="completed">Completed</button>
+            </div>
+          </div>
+
+          <!-- Projects Table List -->
+          <div style="overflow-x: auto;">
+            <table class="saas-projects-table">
+              <thead>
+                <tr>
+                  <th>Project Name</th>
+                  <th>Team</th>
+                  <th>Progress</th>
+                  <th>Deadline</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="saasProjectsTableBody">
+                <!-- Rendered dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CARD 8: Team Performance / Friends Score (col-span-4) -->
+        <div class="saas-card col-span-4" id="cardTeamPerformance">
+          <div class="saas-card-header">
+            <div>
+              <h3 class="saas-card-title">Team Performance</h3>
+              <div class="saas-card-subtitle">Role permissions, tasks &amp; score ratings</div>
+            </div>
+            <button class="saas-filter-pill-btn" id="btnOpenTeamDirectory">View All</button>
+          </div>
+
+          <!-- Team Leaderboard List (matching Image 1) -->
+          <div class="saas-team-list" id="saasTeamLeaderboardList">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- CARD 9: Pending Action Items / Checklist (col-span-6) -->
+        <div class="saas-card col-span-6" id="cardActionItems">
+          <div class="saas-card-header">
+            <div>
+              <h3 class="saas-card-title">Action Items &amp; Tasks</h3>
+              <div class="saas-card-subtitle" id="actionItemsCountSubtitle">Check and complete daily sprint deliverables</div>
+            </div>
+            <button class="saas-filter-pill-btn" id="btnQuickAddTask">+ New Task</button>
+          </div>
+
+          <div class="saas-action-items-list" id="saasActionItemsList">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- CARD 10: Recent Activities Timeline (col-span-6) -->
+        <div class="saas-card col-span-6" id="cardRecentActivities">
+          <div class="saas-card-header">
+            <div>
+              <h3 class="saas-card-title">Recent Activities</h3>
+              <div class="saas-card-subtitle">Team audit stream &amp; sprint commit updates</div>
+            </div>
+            <span class="saas-growth-pill positive">Live</span>
+          </div>
+
+          <div class="saas-activities-feed" id="saasActivitiesFeed">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       MODALS & DIALOGS (Preserved & Reusable)
+       ========================================================================== -->
+
+  <!-- 1. SIGN IN & REGISTRATION MODAL -->
+  <div class="modal-overlay" id="signInModal">
+    <div class="signin-modal-container">
+      <button class="modal-close-btn" id="closeSignInModal" aria-label="Close modal">&times;</button>
+      
+      <div class="signin-header text-center">
+        <div class="signin-brand-badge">
+          <div class="brand-logo-wrap">
+            <span style="font-weight:900; font-size:18px; color:var(--saas-primary);">%</span>
+          </div>
+        </div>
+        <h3 id="authModalTitle">Sign in to WorkSphere</h3>
+        <p id="authModalSubtitle">Manage projects, track agile sprints, and collaborate with your team.</p>
+      </div>
+
+      <!-- Auth Tabs: Sign In / Create Account -->
+      <div class="auth-tabs-row">
+        <button class="auth-tab-btn active" id="tabSignInBtn">Sign In</button>
+        <button class="auth-tab-btn" id="tabRegisterBtn">Create Account</button>
+      </div>
+
+      <div class="signin-body">
+        <!-- Quick 1-Click Login -->
+        <div class="demo-accounts-section" id="demoAccountsSection">
+          <div class="demo-accounts-title">AUTHENTICATED ORGANIZATION MEMBERS</div>
+          <div class="demo-accounts-grid" style="grid-template-columns: repeat(2, 1fr); gap: 8px;">
+            <button class="demo-pill-btn" data-email="admin@chickmakers.com" title="Sign in as shashank">
+              <div class="demo-avatar" style="background:#FA6400; color:#fff; font-weight:800;">S</div>
+              <div class="demo-info">
+                <strong>shashank</strong>
+                <span>🎯 UI Lead</span>
+              </div>
+            </button>
+            <button class="demo-pill-btn" data-email="yash@worksphere.io" title="Sign in as Yash Pandey">
+              <div class="demo-avatar" style="background:#0C66E4; color:#fff; font-weight:800;">YP</div>
+              <div class="demo-info">
+                <strong>Yash Pandey</strong>
+                <span>👑 Lead Architect</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="signin-divider">
+          <span>OR SIGN IN WITH CREDENTIALS</span>
+        </div>
+
+        <!-- Sign In Form -->
+        <form class="signin-form" id="emailSignInForm">
+          <div class="form-group">
+            <label for="signinEmail">Work email</label>
+            <input type="email" id="signinEmail" placeholder="name@company.com" value="yash@worksphere.io" required>
+          </div>
+          <div class="form-group">
+            <div class="label-with-link">
+              <label for="signinPassword">Password</label>
+              <a href="#" class="forgot-link" id="forgotPassLink">Forgot?</a>
+            </div>
+            <div class="password-input-wrap">
+              <input type="password" id="signinPassword" placeholder="Enter password" value="worksphere123" required>
+              <button type="button" class="pwd-toggle-btn" id="togglePasswordBtn" aria-label="Show password">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In &rarr;</button>
+        </form>
+
+        <!-- Quick SSO Buttons -->
+        <div style="margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <a href="login.html" class="btn btn-secondary btn-sm" style="display:flex; align-items:center; justify-content:center; gap:6px; font-size:0.78rem; text-decoration:none; padding:8px 10px; border-radius:8px;">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.24v3.15C3.26 21.36 7.33 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.24C.45 8.16 0 9.98 0 12c0 2.02.45 3.84 1.24 5.42l4.04-3.15z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.24 6.58l4.04 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+            </svg>
+            <span>Google Login</span>
+          </a>
+          <a href="login.html" class="btn btn-secondary btn-sm" style="display:flex; align-items:center; justify-content:center; gap:6px; font-size:0.78rem; text-decoration:none; padding:8px 10px; border-radius:8px;">
+            <span>🪟</span>
+            <span>Other SSO &rarr;</span>
+          </a>
+        </div>
+
+        <!-- Registration Form -->
+        <form class="signin-form" id="registrationForm" style="display: none;">
+          <div class="form-group">
+            <label for="regFullName">Full Name <span class="required">*</span></label>
+            <input type="text" id="regFullName" placeholder="e.g. Alex Morgan" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Work Email <span class="required">*</span></label>
+            <input type="email" id="regEmail" placeholder="alex@company.com" required>
+          </div>
+          <div class="form-group">
+            <label for="regRole">Role / Job Title</label>
+            <input type="text" id="regRole" placeholder="e.g. Senior Software Engineer">
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password <span class="required">*</span></label>
+            <input type="password" id="regPassword" placeholder="Create a secure password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account &amp; Launch &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. USER PROFILE & TASKS DATABASE MODAL -->
+  <div class="modal-overlay" id="userProfileModal">
+    <div class="profile-modal-container">
+      <button class="modal-close-btn" id="closeProfileModal" aria-label="Close Profile">&times;</button>
+      
+      <div class="profile-cover">
+        <div class="profile-cover-gradient"></div>
+        <div class="profile-cover-badges">
+          <span class="platform-badge"><span class="pulse-dot"></span> WorkSphere Enterprise SaaS</span>
+          <span class="org-badge" id="profileOrgBadge">Engineering Guild &bull; Core Platform</span>
+        </div>
+      </div>
+
+      <div class="profile-identity-bar">
+        <div class="profile-avatar-wrapper">
+          <div class="profile-avatar-large" id="profileAvatar">YP</div>
+          <span class="avatar-status-badge online" id="profileStatusDot" title="Status: Online"></span>
+        </div>
+        
+        <div class="profile-meta-main">
+          <div class="name-role-row">
+            <h2 class="profile-name" id="profileName">Yash Pandey</h2>
+            <span class="profile-role-pill" id="profileRoleBadge">👑 Lead System Architect &amp; Admin</span>
+          </div>
+          <p class="profile-bio" id="profileBio">Leading WorkSphere core platform architecture, distributed systems, and enterprise AI integrations.</p>
+          <div class="profile-contact-chips">
+            <span class="chip-item">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <span id="profileEmail">yash@worksphere.io</span>
+            </span>
+            <span class="chip-item">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              San Francisco &bull; IST / PST
+            </span>
+          </div>
+        </div>
+
+        <div class="profile-quick-actions">
+          <button class="btn btn-primary btn-sm" id="profileBtnNewTask">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            <span>Assign Task</span>
+          </button>
+          <button class="btn-danger-pill" id="profileBtnSignOut" title="Sign out of WorkSphere">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Performance Strip -->
+      <div class="profile-stats-strip">
+        <div class="pstat-card">
+          <div class="pstat-val text-orange" id="pstatAssigned">4</div>
+          <div class="pstat-label">Assigned Tasks</div>
+        </div>
+        <div class="pstat-card">
+          <div class="pstat-val text-blue" id="pstatInProg">2</div>
+          <div class="pstat-label">In Progress</div>
+        </div>
+        <div class="pstat-card">
+          <div class="pstat-val text-green" id="pstatDone">2</div>
+          <div class="pstat-label">Completed</div>
+        </div>
+        <div class="pstat-card">
+          <div class="pstat-val" id="pstatVelocity">42 pts</div>
+          <div class="pstat-label">Sprint Velocity</div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="profile-tabs-nav">
+        <button class="ptab-btn active" data-ptab="assigned">My Assigned Tasks (<span id="ptabBadgeAssigned">4</span>)</button>
+        <button class="ptab-btn" data-ptab="delegated">Tasks I Assigned to Team (<span id="ptabBadgeDelegated">6</span>)</button>
+        <button class="ptab-btn" data-ptab="directory">Team Directory</button>
+        <button class="ptab-btn" data-ptab="create">+ Assign New Task</button>
+        <button class="ptab-btn" data-ptab="billing" id="ptabBtnBilling">💎 Plans &amp; Billing</button>
+        <button class="ptab-btn" data-ptab="superadmin" id="ptabBtnSuperAdmin" style="display:none; color:#DC2626; font-weight:700;">🛡️ Super Admin</button>
+      </div>
+
+      <div class="profile-tabs-content">
+        <!-- 1. Assigned Tasks Pane -->
+        <div class="ptab-pane active" id="pane-ptab-assigned">
+          <div class="tasks-toolbar">
+            <div class="tasks-filter-pills" id="tasksFilterPills">
+              <button class="task-filter-pill active" data-status="all">All (<span id="countAll">4</span>)</button>
+              <button class="task-filter-pill" data-status="todo">To Do (<span id="countTodo">1</span>)</button>
+              <button class="task-filter-pill" data-status="in_progress">In Progress (<span id="countInProg">2</span>)</button>
+              <button class="task-filter-pill" data-status="done">Completed (<span id="countDone">1</span>)</button>
+            </div>
+            <div class="tasks-search-wrap">
+              <input type="text" id="taskSearchInput" placeholder="Filter tasks by title or tags...">
+            </div>
+          </div>
+          <div class="tasks-list-container" id="tasksListContainer"></div>
+        </div>
+
+        <!-- 2. Delegated Tasks Pane -->
+        <div class="ptab-pane" id="pane-ptab-delegated">
+          <div class="delegated-intro">
+            <h3>Tasks You Assigned to Team Members</h3>
+          </div>
+          <div class="delegated-list-container" id="delegatedListContainer"></div>
+        </div>
+
+        <!-- 3. Directory Pane -->
+        <div class="ptab-pane" id="pane-ptab-directory">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <div>
+              <h4 style="margin: 0; font-size: 1rem; font-weight: 700;">Organization Members</h4>
+              <span style="font-size: 0.8rem; color: var(--saas-text-muted, #6B7280);">Manage roles, access permissions, and invites</span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btnOpenInviteModal" style="border-radius: var(--saas-radius-pill); font-weight: 700;">
+              + Invite Member
+            </button>
+          </div>
+          <div class="directory-grid" id="directoryGrid"></div>
+        </div>
+
+        <!-- 4. Create Task Pane -->
+        <div class="ptab-pane" id="pane-ptab-create">
+          <form class="assign-task-form" id="assignTaskForm">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="taskTitle">Task Summary / Title <span class="required">*</span></label>
+                <input type="text" id="taskTitle" placeholder="e.g. Implement biometric authentication" required>
+              </div>
+              <div class="form-group">
+                <label for="taskAssignee">Assign To Teammate <span class="required">*</span></label>
+                <select id="taskAssignee" required></select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                  <option value="medium">Medium</option>
+                  <option value="high" selected>High</option>
+                  <option value="urgent">Urgent</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="taskPoints">Story Points</label>
+                <input type="number" id="taskPoints" min="1" max="21" value="5">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="taskDesc">Description / Acceptance Criteria</label>
+              <textarea id="taskDesc" rows="3" placeholder="Provide context and requirements..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Assign Task to Team &rarr;</button>
+          </form>
+        </div>
+
+        <!-- 5. Subscriptions & Billing Pane -->
+        <div class="ptab-pane" id="pane-ptab-billing">
+          <div class="billing-container" style="padding: 10px 0;">
+            <div style="background: var(--saas-card-bg, #FFFFFF); border: 1px solid var(--saas-card-border, #E5E7EB); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <div>
+                  <span class="badge" style="background: #FA6400; color: white; padding: 4px 10px; border-radius: 9999px; font-weight: 800; font-size: 0.75rem;" id="billingActivePlanBadge">ENTERPRISE</span>
+                  <h3 style="margin: 8px 0 4px 0; font-size: 1.2rem; font-weight: 800;" id="billingActivePlanName">WorkSphere Global Enterprise</h3>
+                  <span style="font-size: 0.82rem; color: var(--saas-text-muted, #6B7280);">Status: <strong style="color: #10B981;" id="billingPlanStatus">ACTIVE</strong> • Renews annually</span>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-size: 1.5rem; font-weight: 800; color: var(--saas-primary, #FA6400);" id="billingPlanPrice">$299<span style="font-size: 0.85rem; font-weight: 500; color: #6B7280;">/month</span></div>
+                  <span style="font-size: 0.78rem; color: #6B7280;">Stripe Test Mode Protected</span>
+                </div>
+              </div>
+
+              <!-- Usage bars -->
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--saas-card-border, #E5E7EB);">
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px;">
+                    <span>Projects</span>
+                    <strong id="billingProjectsUsage">5 / 100</strong>
+                  </div>
+                  <div style="height: 6px; background: #E5E7EB; border-radius: 3px; overflow: hidden;"><div id="billingProjectsBar" style="width: 5%; height: 100%; background: #FA6400;"></div></div>
+                </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px;">
+                    <span>Team Seats</span>
+                    <strong id="billingMembersUsage">6 / 50</strong>
+                  </div>
+                  <div style="height: 6px; background: #E5E7EB; border-radius: 3px; overflow: hidden;"><div id="billingMembersBar" style="width: 12%; height: 100%; background: #2563EB;"></div></div>
+                </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px;">
+                    <span>Storage</span>
+                    <strong id="billingStorageUsage">340 MB / 25 GB</strong>
+                  </div>
+                  <div style="height: 6px; background: #E5E7EB; border-radius: 3px; overflow: hidden;"><div id="billingStorageBar" style="width: 2%; height: 100%; background: #10B981;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Available Plans Grid -->
+            <h4 style="margin: 0 0 12px 0; font-size: 0.95rem; font-weight: 700;">Available Subscription Plans</h4>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;" id="billingPlansGrid">
+              <div style="border: 1px solid var(--saas-card-border, #E5E7EB); border-radius: 10px; padding: 14px; text-align: center;">
+                <h5 style="margin: 0 0 6px 0; font-weight: 700;">Starter</h5>
+                <div style="font-size: 1.2rem; font-weight: 800; margin-bottom: 6px;">Free</div>
+                <div style="font-size: 0.75rem; color: #6B7280; margin-bottom: 12px;">3 Projects • 5 Members</div>
+                <button class="btn btn-outline btn-sm w-100" style="border-radius: 9999px;" data-plan-target="FREE">Downgrade</button>
+              </div>
+              <div style="border: 1px solid var(--saas-card-border, #E5E7EB); border-radius: 10px; padding: 14px; text-align: center;">
+                <h5 style="margin: 0 0 6px 0; font-weight: 700;">Pro</h5>
+                <div style="font-size: 1.2rem; font-weight: 800; margin-bottom: 6px;">$49<span style="font-size: 0.75rem;">/mo</span></div>
+                <div style="font-size: 0.75rem; color: #6B7280; margin-bottom: 12px;">15 Projects • 15 Members</div>
+                <button class="btn btn-outline btn-sm w-100" style="border-radius: 9999px;" data-plan-target="PRO">Upgrade</button>
+              </div>
+              <div style="border: 1px solid var(--saas-card-border, #E5E7EB); border-radius: 10px; padding: 14px; text-align: center;">
+                <h5 style="margin: 0 0 6px 0; font-weight: 700;">Business</h5>
+                <div style="font-size: 1.2rem; font-weight: 800; margin-bottom: 6px;">$99<span style="font-size: 0.75rem;">/mo</span></div>
+                <div style="font-size: 0.75rem; color: #6B7280; margin-bottom: 12px;">50 Projects • 50 Members</div>
+                <button class="btn btn-outline btn-sm w-100" style="border-radius: 9999px;" data-plan-target="BUSINESS">Upgrade</button>
+              </div>
+              <div style="border: 2px solid #FA6400; border-radius: 10px; padding: 14px; text-align: center; background: rgba(250, 100, 0, 0.04);">
+                <span class="badge" style="background:#FA6400; color:white; font-size:0.65rem; padding: 2px 8px; border-radius:9999px;">CURRENT</span>
+                <h5 style="margin: 4px 0 6px 0; font-weight: 700;">Enterprise</h5>
+                <div style="font-size: 1.2rem; font-weight: 800; margin-bottom: 6px;">$299<span style="font-size: 0.75rem;">/mo</span></div>
+                <div style="font-size: 0.75rem; color: #6B7280; margin-bottom: 12px;">Unlimited • 250+ Members</div>
+                <button class="btn btn-primary btn-sm w-100" style="border-radius: 9999px;" disabled>Active Plan</button>
+              </div>
+            </div>
+
+            <!-- Invoices Table -->
+            <h4 style="margin: 0 0 10px 0; font-size: 0.95rem; font-weight: 700;">Billing Invoices &amp; Receipts</h4>
+            <div style="border: 1px solid var(--saas-card-border, #E5E7EB); border-radius: 8px; overflow: hidden;" id="billingInvoicesWrap">
+              <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem;">
+                <thead style="background: rgba(0,0,0,0.03);">
+                  <tr style="text-align: left; border-bottom: 1px solid var(--saas-card-border, #E5E7EB);">
+                    <th style="padding: 10px 14px;">Date</th>
+                    <th style="padding: 10px 14px;">Description</th>
+                    <th style="padding: 10px 14px;">Amount</th>
+                    <th style="padding: 10px 14px;">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="billingInvoicesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Super Admin Governance Pane -->
+        <div class="ptab-pane" id="pane-ptab-superadmin">
+          <div class="superadmin-container" style="padding: 10px 0;">
+            <!-- Metrics Row -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;" id="adminMetricsCards">
+              <div class="pstat-card"><div class="pstat-val text-orange" id="adminTotalUsers">-</div><div class="pstat-label">Platform Users</div></div>
+              <div class="pstat-card"><div class="pstat-val text-blue" id="adminTotalOrgs">-</div><div class="pstat-label">Organizations</div></div>
+              <div class="pstat-card"><div class="pstat-val text-green" id="adminTotalProjects">-</div><div class="pstat-label">Total Projects</div></div>
+              <div class="pstat-card"><div class="pstat-val" id="adminHealthBadge" style="color:#10B981;">HEALTHY</div><div class="pstat-label">Platform Uptime</div></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <h4 style="margin:0; font-size: 0.95rem; font-weight: 700;">Multi-Tenant Organizations Directory</h4>
+              <button class="btn btn-outline btn-sm" id="btnRefreshAdminData" style="border-radius: var(--saas-radius-pill);">⟳ Refresh Telemetry</button>
+            </div>
+
+            <!-- Organizations Table -->
+            <div style="border: 1px solid var(--saas-card-border, #E5E7EB); border-radius: 8px; overflow: hidden; margin-bottom: 16px;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem;">
+                <thead style="background: rgba(0,0,0,0.03);">
+                  <tr style="text-align: left; border-bottom: 1px solid var(--saas-card-border, #E5E7EB);">
+                    <th style="padding: 10px 14px;">Organization</th>
+                    <th style="padding: 10px 14px;">Slug</th>
+                    <th style="padding: 10px 14px;">Plan</th>
+                    <th style="padding: 10px 14px;">Status</th>
+                    <th style="padding: 10px 14px; text-align: right;">Governance</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrgsTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Platform Audit Trail -->
+            <h4 style="margin:0 0 10px 0; font-size: 0.95rem; font-weight: 700;">Global Security Audit Trail</h4>
+            <div id="adminAuditStream" style="max-height: 200px; overflow-y: auto; border: 1px solid var(--saas-card-border, #E5E7EB); border-radius: 8px; padding: 10px; font-size: 0.82rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. GLOBAL SEARCH MODAL (Ctrl + K) -->
+  <div class="modal-overlay" id="searchModal">
+    <div class="search-modal-container">
+      <div class="search-modal-header">
+        <svg viewBox="0 0 24 24" width="20" height="20" class="search-bar-icon"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="modalSearchInput" placeholder="Search projects, tasks, team members..." autofocus>
+        <button class="modal-close-btn" id="closeSearchModal">&times;</button>
+      </div>
+      <div class="search-modal-body">
+        <div class="search-group-title">QUICK LINKS</div>
+        <div class="search-results-list" id="searchResultsList">
+          <a href="jira.html?tab=workedon" target="_blank" class="search-res-item">
+            <span class="res-icon">🎯</span>
+            <div><strong>Jira Cloud Workspace (For you)</strong><span>Open agile sprint tracker on next page</span></div>
+          </a>
+          <a href="#" class="search-res-item" data-action="billing-project">
+            <span class="res-icon">💳</span>
+            <div><strong>Billing System Integration</strong><span>Stripe billing &amp; payment integration</span></div>
+          </a>
+          <a href="#" class="search-res-item" data-action="software-project">
+            <span class="res-icon">⚡</span>
+            <div><strong>My Software Team</strong><span>Microservices &amp; DevOps infrastructure</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. SCHEDULE & ASSIGN MEETING MODAL -->
+  <div class="modal-overlay" id="scheduleMeetingModal">
+    <div class="schedule-modal-container">
+      <div style="padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-light, #E2E8F0);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(250, 100, 0, 0.12); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">📅</div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--atl-navy, #0B1528); margin: 0;">Schedule &amp; Assign Meeting</h3>
+            <span style="font-size: 0.76rem; color: var(--atl-muted, #64748B);">Create a calendar session and notify assigned attendees</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeScheduleMeetingModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="formScheduleMeeting" style="padding: 20px 24px;">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Meeting Title *</label>
+          <input type="text" class="form-input" id="meetingInputTitle" placeholder="e.g. Sprint 42 Architecture Review &amp; Sign-off" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Related Project</label>
+            <select class="form-select" id="meetingSelectProject" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+              <option value="">(No specific project)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Date *</label>
+            <input type="date" class="form-input" id="meetingInputDate" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Start Time *</label>
+            <input type="text" class="form-input" id="meetingInputStartTime" placeholder="10:00 AM" value="10:00 AM" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">End Time *</label>
+            <input type="text" class="form-input" id="meetingInputEndTime" placeholder="11:00 AM" value="11:00 AM" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Assignee / Primary Attendee</label>
+          <select class="form-select" id="meetingSelectAttendee" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+            <!-- Populated from live users -->
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Meeting Room URL / Link</label>
+          <input type="text" class="form-input" id="meetingInputRoomUrl" placeholder="https://meet.worksphere.io/guild-sync" value="https://meet.worksphere.io/guild-sync" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnCancelScheduleMeeting" style="padding:7px 16px;">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitScheduleMeeting" style="padding:7px 18px; font-weight:700;">Schedule &amp; Assign Meeting &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. INTERACTIVE VIDEO CONFERENCE ROOM MODAL -->
+  <div class="modal-overlay" id="meetingRoomModal">
+    <div class="meeting-room-container">
+      <div class="meeting-room-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 9999px; background: rgba(220, 38, 38, 0.2); color: #EF4444; font-size: 0.72rem; font-weight: 700;">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #EF4444; animation: pulseDot 1.5s infinite;"></span>
+            LIVE CALL
+          </span>
+          <div>
+            <h3 style="font-size: 0.98rem; font-weight: 800; color: #FFFFFF; margin: 0;" id="roomMeetingTitle">Phase 6 Production Go-Live Standup</h3>
+            <span style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.65);" id="roomMeetingSubtitle">WorkSphere Enterprise Guild &bull; HD Audio/Video</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeMeetingRoomModal" style="color: #FFFFFF;" aria-label="Close Room">&times;</button>
+      </div>
+
+      <div class="meeting-room-stage">
+        <div class="meeting-avatar-video-tile">
+          <div class="meeting-audio-pulse"></div>
+          <span id="roomActiveAvatar">YP</span>
+        </div>
+        <div style="margin-top: 18px; text-align: center;">
+          <h4 style="font-size: 1.15rem; font-weight: 800; color: #FFFFFF; margin: 0 0 4px;" id="roomActiveName">Yash Pandey</h4>
+          <span style="font-size: 0.78rem; color: #10B981; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: #10B981;"></span>
+            Connected &bull; Speaking
+          </span>
+        </div>
+      </div>
+
+      <div class="meeting-room-controls">
+        <button class="room-control-btn" id="roomBtnMic" title="Toggle Microphone">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+        </button>
+        <button class="room-control-btn" id="roomBtnCamera" title="Toggle Camera">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+        </button>
+        <button class="room-control-btn" id="roomBtnShare" title="Share Screen">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.11-.9-2-2-2H4c-1.11 0-2 .89-2 2v10c0 1.1.89 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+        </button>
+        <button class="room-control-btn" id="roomBtnCopyLink" title="Copy Invite Link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+        </button>
+        <button class="room-control-btn leave-btn" id="roomBtnLeaveCall" title="Leave Call">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1 0-1.36C3.25 8.68 7.39 7 12 7s8.75 1.68 11.71 4.72c.38.38.38 1 0 1.36l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+          <span>Leave</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notifications Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  
+  <!-- 6. INVITE & ADD TEAM MEMBER MODAL -->
+  <div class="modal-overlay" id="inviteMemberModal">
+    <div class="schedule-modal-container" style="max-width: 480px;">
+      <div style="padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-light, #E2E8F0);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(12, 102, 228, 0.12); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">👥</div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--atl-navy, #0B1528); margin: 0;">Add &amp; Invite Team Member</h3>
+            <span style="font-size: 0.76rem; color: var(--atl-muted, #64748B);">Enroll a colleague to assign work, collaborate on sprints and track velocity</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeInviteMemberModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="formInviteMember" style="padding: 20px 24px;">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Full Name *</label>
+          <input type="text" class="form-input" id="inviteInputName" placeholder="Enter colleague's full name" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Work Email Address *</label>
+          <input type="email" class="form-input" id="inviteInputEmail" placeholder="colleague@yourcompany.com" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Role</label>
+            <select class="form-select" id="inviteSelectRole" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+              <option value="EMPLOYEE" selected>Employee / Engineer</option>
+              <option value="TEAM_LEAD">Team Lead</option>
+              <option value="PROJECT_MANAGER">Project Manager</option>
+              <option value="CLIENT">Client</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Department</label>
+            <input type="text" class="form-input" id="inviteInputDepartment" placeholder="Engineering" value="Engineering" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Job Title</label>
+          <input type="text" class="form-input" id="inviteInputJobTitle" placeholder="e.g. Senior Frontend Engineer" value="Software Engineer" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--border-light, #E2E8F0); padding-top: 16px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnCancelInviteMember" style="padding:7px 16px;">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitInviteMember" style="padding:7px 18px; font-weight:700;">+ Add Teammate &amp; Enable Work Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. INTEGRATIONS TOOLS MANAGEMENT MODAL -->
+  <div class="modal-overlay" id="modalIntegrations">
+    <div class="schedule-modal-container" style="max-width: 620px;">
+      <div style="padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-light, #E2E8F0);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(250, 100, 0, 0.12); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🔌</div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--atl-navy, #0B1528); margin: 0;">Integrations &amp; Connected Tools</h3>
+            <span style="font-size: 0.76rem; color: var(--atl-muted, #64748B);">Connect GitHub, Jira, Slack, and Google Workspace to your sprints</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeIntegrationsModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div style="padding: 20px 24px; max-height: 75vh; overflow-y: auto;">
+        <!-- Integrations List Cards -->
+        <div id="integrationsListCards" style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Configuration Drawer / Form Section -->
+        <div id="integrationConfigDrawer" style="display: none; margin-top: 18px; padding: 18px; border: 1.5px solid #E2E8F0; border-radius: 12px; background: #F8FAFC;">
+          <!-- Dynamic form for Jira, GitHub, Slack, etc. -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. SPRINT MANAGEMENT HUB MODAL -->
+  <div class="modal-overlay" id="modalManageSprint">
+    <div class="schedule-modal-container" style="max-width: 640px;">
+      <div style="padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-light, #E2E8F0);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(250, 100, 0, 0.12); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🏃</div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--atl-navy, #0B1528); margin: 0;">Sprint Management Hub</h3>
+            <span style="font-size: 0.76rem; color: var(--atl-muted, #64748B);">Create delivery sprints, track task points, and review velocity</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeManageSprintModal" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Tab Nav -->
+      <div style="display: flex; gap: 8px; padding: 12px 24px 0; border-bottom: 1px solid var(--border-light, #E2E8F0); background: #FAFBFD;">
+        <button type="button" class="saas-filter-pill-btn active" id="tabBtnNewSprint" style="border-radius: 8px 8px 0 0; border-bottom: none; cursor: pointer;">+ Create New Sprint</button>
+        <button type="button" class="saas-filter-pill-btn" id="tabBtnAllSprints" style="border-radius: 8px 8px 0 0; border-bottom: none; cursor: pointer;">All Sprints (Directory)</button>
+      </div>
+
+      <div style="padding: 20px 24px; max-height: 75vh; overflow-y: auto;">
+        <!-- PANE 1: Create Sprint Form -->
+        <form id="formCreateSprint" style="display: block;">
+          <input type="hidden" id="sprintEditId" value="">
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Sprint Name *</label>
+            <input type="text" class="form-input" id="sprintInputName" placeholder="e.g. Sprint 43" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Sprint Goal / Description</label>
+            <textarea class="form-input" id="sprintInputGoal" rows="2" placeholder="e.g. Deliver payment gateway webhooks and automate cloud failover." style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;"></textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Start Date *</label>
+              <input type="date" class="form-input" id="sprintInputStartDate" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">End Date *</label>
+              <input type="date" class="form-input" id="sprintInputEndDate" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;">
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Target Story Points *</label>
+              <input type="number" class="form-input" id="sprintInputPoints" value="120" min="1" max="1000" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Sprint Status</label>
+              <select class="form-select" id="sprintSelectStatus" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+                <option value="active" selected>Active (Current Delivery)</option>
+                <option value="future">Future (Planned)</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 18px;">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Link Project Tasks (Optional)</label>
+            <select class="form-select" id="sprintSelectProject" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+              <option value="">(All Projects / General Squad)</option>
+            </select>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--border-light, #E2E8F0); padding-top: 16px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnCancelSprintForm" style="padding:7px 16px;">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitSprint" style="padding:7px 18px; font-weight:700;">Save Sprint &rarr;</button>
+          </div>
+        </form>
+
+        <!-- PANE 2: All Sprints List -->
+        <div id="paneAllSprintsList" style="display: none;">
+          <div id="allSprintsContainer" style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. MEETING NOTES EDITOR & ARCHIVE MODAL -->
+  <div class="modal-overlay" id="modalMeetingNotes">
+    <div class="schedule-modal-container" style="max-width: 640px;">
+      <div style="padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-light, #E2E8F0);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(12, 102, 228, 0.12); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">📝</div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--atl-navy, #0B1528); margin: 0;">Meeting Notes &amp; Sprint Discussions</h3>
+            <span style="font-size: 0.76rem; color: var(--atl-muted, #64748B);">Document standups, architectural decisions, and action items</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeMeetingNotesModal" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Tab Nav -->
+      <div style="display: flex; gap: 8px; padding: 12px 24px 0; border-bottom: 1px solid var(--border-light, #E2E8F0); background: #FAFBFD;">
+        <button type="button" class="saas-filter-pill-btn active" id="tabBtnNewNote" style="border-radius: 8px 8px 0 0; border-bottom: none; cursor: pointer;">+ New Note</button>
+        <button type="button" class="saas-filter-pill-btn" id="tabBtnSavedNotes" style="border-radius: 8px 8px 0 0; border-bottom: none; cursor: pointer;">Saved Notes (<span id="savedNotesCount">0</span>)</button>
+      </div>
+
+      <div style="padding: 20px 24px; max-height: 75vh; overflow-y: auto;">
+        <!-- PANE 1: Editor Form -->
+        <form id="formMeetingNote" style="display: block;">
+          <input type="hidden" id="noteEditId" value="">
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Note Title / Discussion Topic *</label>
+            <input type="text" class="form-input" id="noteInputTitle" placeholder="e.g. Brainstorming for Product Development" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Category / Tag</label>
+              <select class="form-select" id="noteSelectCategory" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+                <option value="Standup" selected>Standup</option>
+                <option value="Architecture">Architecture</option>
+                <option value="Retrospective">Retrospective</option>
+                <option value="RFC">RFC / Spec</option>
+                <option value="Client Review">Client Review</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Project / Space Tag</label>
+              <select class="form-select" id="noteSelectProject" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem;">
+                <!-- Dynamically populated from actual projects -->
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Notes, Agenda &amp; Outcomes *</label>
+            <textarea class="form-input" id="noteInputContent" rows="6" placeholder="Document agenda items, sprint blockers, decisions, and action items..." required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.85rem; line-height: 1.5;"></textarea>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+            <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" id="noteCheckPinned" style="accent-color: #FA6400; width: 16px; height: 16px;">
+              <span>Pin this note to Dashboard Card</span>
+            </label>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--border-light, #E2E8F0); padding-top: 16px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnCancelNoteForm" style="padding:7px 16px;">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitNote" style="padding:7px 18px; font-weight:700;">Save Note to Database &rarr;</button>
+          </div>
+        </form>
+
+        <!-- PANE 2: Saved Notes List -->
+        <div id="paneSavedNotesList" style="display: none;">
+          <div id="savedNotesContainer" style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. MOST CLIENTS BY REGION ANALYTICS MODAL -->
+  <div class="modal-overlay" id="modalRegionalClients">
+    <div class="schedule-modal-container" style="max-width: 660px;">
+      <div style="padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-light, #E2E8F0);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🌍</div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--atl-navy, #0B1528); margin: 0;">Most Clients by Region &amp; Footprint</h3>
+            <span style="font-size: 0.76rem; color: var(--atl-muted, #64748B);">Real-time global distribution from PostgreSQL database</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="closeRegionalClientsModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div style="padding: 20px 24px; max-height: 75vh; overflow-y: auto;">
+        <!-- Regional Summary Metric Pills -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px;" id="regionalStatsPills">
+          <!-- Populated dynamically -->
+        </div>
+
+        <h4 style="font-size: 0.88rem; font-weight: 800; color: var(--atl-navy, #0B1528); margin: 0 0 12px;">Regional Breakdown</h4>
+        <div id="regionalBreakdownContainer" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Add Client Drawer -->
+        <div style="border-top: 1px solid var(--border-light, #E2E8F0); padding-top: 16px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnToggleAddClientDrawer" style="width: 100%; padding: 8px 14px; font-weight: 700;">+ Enroll New Enterprise Client</button>
+
+          <form id="formAddRegionalClient" style="display: none; margin-top: 14px; padding: 16px; border: 1.5px solid #E2E8F0; border-radius: 12px; background: #F8FAFC;">
+            <h5 style="margin: 0 0 12px; font-size: 0.88rem; font-weight: 800;">Enroll New Client</h5>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+              <div class="form-group">
+                <label class="form-label" style="font-size: 0.78rem; font-weight: 700; display: block; margin-bottom: 4px;">Client Name *</label>
+                <input type="text" class="form-input" id="clientInputName" placeholder="e.g. Acme Cloud Corp" required style="width:100%; padding:8px 10px; border-radius:6px; border:1px solid #CBD5E1; font-size:0.82rem;">
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-size: 0.78rem; font-weight: 700; display: block; margin-bottom: 4px;">Company Name *</label>
+                <input type="text" class="form-input" id="clientInputCompany" placeholder="e.g. Acme, Inc." required style="width:100%; padding:8px 10px; border-radius:6px; border:1px solid #CBD5E1; font-size:0.82rem;">
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+              <div class="form-group">
+                <label class="form-label" style="font-size: 0.78rem; font-weight: 700; display: block; margin-bottom: 4px;">Region *</label>
+                <select class="form-select" id="clientSelectRegion" required style="width:100%; padding:8px 10px; border-radius:6px; border:1px solid #CBD5E1; font-size:0.82rem;">
+                  <option value="North America" selected>🇺🇸 North America</option>
+                  <option value="EMEA">🇪🇺 EMEA</option>
+                  <option value="APAC">🌏 APAC</option>
+                  <option value="LATAM">🌎 LATAM</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-size: 0.78rem; font-weight: 700; display: block; margin-bottom: 4px;">Deal Value</label>
+                <input type="text" class="form-input" id="clientInputDealValue" placeholder="$350,000" value="$250,000" style="width:100%; padding:8px 10px; border-radius:6px; border:1px solid #CBD5E1; font-size:0.82rem;">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label" style="font-size: 0.78rem; font-weight: 700; display: block; margin-bottom: 4px;">Work Email</label>
+              <input type="email" class="form-input" id="clientInputEmail" placeholder="contact@acme.com" style="width:100%; padding:8px 10px; border-radius:6px; border:1px solid #CBD5E1; font-size:0.82rem;">
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+              <button type="button" class="btn btn-outline btn-xs" id="btnCancelAddClient" style="padding: 6px 12px;">Cancel</button>
+              <button type="submit" class="btn btn-primary btn-xs" id="btnSubmitAddClient" style="padding: 6px 14px; font-weight: 700;">+ Save Client</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-Time WebSockets Engine -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Centralized API Client Service -->
+  <script src="api.js?v=20261118_sso"></script>
+  <!-- Application Logic -->
+  <script src="app.js?v=20261118_sso"></script>
+</body>
+</html>

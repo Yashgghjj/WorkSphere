@@ -1,0 +1,167 @@
+{
+  "organization": {
+    "id": "org_worksphere",
+    "name": "WorkSphere Enterprise",
+    "slug": "worksphere",
+    "plan": "ENTERPRISE"
+  },
+  "users": [
+    {
+      "id": "yash",
+      "name": "Yash Pandey",
+      "email": "yash@worksphere.io",
+      "role": "SUPER_ADMIN",
+      "roleTitle": "👑 Lead System Architect & Admin",
+      "dept": "Engineering Guild • Core Platform",
+      "initials": "YP",
+      "avatarColor": "#FA6400",
+      "location": "San Francisco • IST / PST",
+      "bio": "Leading WorkSphere core platform architecture, distributed systems, and enterprise AI integrations.",
+      "status": "online"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "name": "(Example) Billing System Dev",
+      "description": "Stripe subscription recurring billing, invoice automation, and multi-currency payment checkout.",
+      "status": "active",
+      "progress": 74,
+      "client": "FinTech Global Ltd",
+      "deadline": "2026-11-20",
+      "members": [
+        "yash"
+      ],
+      "category": "Finance"
+    },
+    {
+      "id": "proj-2",
+      "name": "My Software Team Platform",
+      "description": "Microservices containerization, OAuth2 identity federation, and distributed telemetry.",
+      "status": "active",
+      "progress": 92,
+      "client": "Enterprise Corp",
+      "deadline": "2026-11-15",
+      "members": [
+        "yash"
+      ],
+      "category": "Core Infra"
+    },
+    {
+      "id": "proj-3",
+      "name": "Sphere AI Copilot Integration",
+      "description": "Natural language task summaries, automated release notes generation, and multi-agent chat.",
+      "status": "active",
+      "progress": 58,
+      "client": "Atlassian Ecosystem",
+      "deadline": "2026-12-05",
+      "members": [
+        "yash"
+      ],
+      "category": "AI & ML"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "SAM1-10",
+      "title": "Finalize Documentation for the Project",
+      "desc": "Complete the project architecture runbook, API documentation, and developer setup guides for developer onboarding.",
+      "assigneeId": "yash",
+      "assignedById": "yash",
+      "priority": "high",
+      "status": "done",
+      "points": 5,
+      "project": "(Example) Billing System Dev",
+      "dueDate": "October 21",
+      "sprint": "Sprint 42"
+    },
+    {
+      "id": "SAM1-9",
+      "title": "Optimize Performance of the Application",
+      "desc": "Profile Redis cache hit rates, minify bundle chunks, and optimize database indexing on billing queries.",
+      "assigneeId": "yash",
+      "assignedById": "yash",
+      "priority": "high",
+      "status": "todo",
+      "points": 5,
+      "project": "(Example) Billing System Dev",
+      "dueDate": "October 21",
+      "sprint": "Sprint 42"
+    },
+    {
+      "id": "MST-2",
+      "title": "Design Bento Grid Interactive Analytics Component",
+      "desc": "Implement responsive glassmorphic cards with animated SVG velocity sparklines and color-coded chips.",
+      "assigneeId": "yash",
+      "assignedById": "yash",
+      "priority": "high",
+      "status": "done",
+      "points": 5,
+      "project": "WorkSphere Core Platform",
+      "dueDate": "October 21",
+      "sprint": "Sprint 42"
+    }
+  ],
+  "clients": [
+    {
+      "id": "client-1",
+      "name": "FinTech Global Ltd",
+      "projectsCount": 3,
+      "budget": "$120,000",
+      "status": "active"
+    },
+    {
+      "id": "client-2",
+      "name": "Enterprise Corp",
+      "projectsCount": 2,
+      "budget": "$85,000",
+      "status": "active"
+    },
+    {
+      "id": "client-3",
+      "name": "CloudScale Inc",
+      "projectsCount": 4,
+      "budget": "$210,000",
+      "status": "active"
+    },
+    {
+      "id": "client-4",
+      "name": "Nexus AI Labs",
+      "projectsCount": 1,
+      "budget": "$45,000",
+      "status": "active"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1",
+      "title": "Task Approved",
+      "message": "SAM1-10 Finalize Documentation was approved for Sprint 42.",
+      "time": "10m ago",
+      "unread": true
+    },
+    {
+      "id": "notif-3",
+      "title": "Sprint Target Met",
+      "message": "Engineering squad reached 92% velocity on current iteration.",
+      "time": "3h ago",
+      "unread": false
+    }
+  ],
+  "recentActivities": [
+    {
+      "id": "act-1",
+      "user": "Yash Pandey",
+      "action": "completed task",
+      "target": "SAM1-10 Finalize Documentation",
+      "time": "12 minutes ago"
+    },
+    {
+      "id": "act-2",
+      "user": "Yash Pandey",
+      "action": "updated wireframes for",
+      "target": "Bento Grid Dashboard v2",
+      "time": "45 minutes ago"
+    }
+  ]
+}

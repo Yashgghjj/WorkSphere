@@ -1,0 +1,133 @@
+<USER_REQUEST>
+# WORKSPHERE — PHASE 6: COMPLETE SECURITY AUDIT, TESTING & QUALITY ASSURANCE
+
+Act as a Senior Application Security Engineer, QA Automation Engineer, DevOps Engineer and Full-Stack Software Architect.
+
+The WorkSphere SaaS application has completed its core development, including frontend, backend, PostgreSQL, Prisma ORM, authentication, authorization, multi-tenancy, integrations, notifications and advanced SaaS features.
+
+Your responsibility is to conduct a complete application audit, identify vulnerabilities, fix bugs, optimize performance and prepare the application for production deployment.
+
+IMPORTANT:
+- Preserve the existing WorkSphere UI design.
+- Do not remove working features.
+- Do not replace real APIs with mock implementations.
+- Do not compromise existing database records.
+- Do not claim that a test passed unless it was actually executed.
+- Fix identified problems rather than hiding errors.
+- Back up important data before risky database changes.
+
+## 1. COMPLETE CODEBASE AUDIT
+
+Inspect the entire project.
+
+Review:
+- Frontend architecture.
+- Backend architecture.
+- API routes.
+- Controllers and services.
+- Database schema.
+- Prisma relationships.
+- Authentication middleware.
+- Authorization middleware.
+- Third-party integrations.
+- Environment variables.
+- Error handling.
+- Logging.
+- Dependency versions.
+
+Identify:
+- Unused code.
+- Duplicate functions.
+- Broken imports.
+- Missing dependencies.
+- Unhandled exceptions.
+- Incomplete features.
+- Security vulnerabilities.
+- Dead routes.
+- Unnecessary database queries.
+
+Create a detailed audit report.
+
+## 2. AUTHENTICATION SECURITY TESTING
+
+Test:
+- Registration.
+- Login.
+- Logout.
+- Password hashing.
+- Password reset.
+- JWT verification.
+- Token expiration.
+- Refresh token rotation.
+- Session invalidation.
+- Protected routes.
+- Brute-force protection.
+- Account enumeration risks.
+
+Verify that unauthorized users cannot access protected APIs.
+
+## 3. AUTHORIZATION AND MULTI-TENANT SECURITY
+
+Test all user roles:
+
+- Super Admin.
+- Organization Owne
+<truncated 5266 bytes>
+ate a professional report containing:
+
+1. Project architecture review.
+2. Security vulnerabilities discovered.
+3. Vulnerabilities fixed.
+4. Database integrity results.
+5. API testing results.
+6. Authentication and authorization results.
+7. Multi-tenant isolation results.
+8. Frontend functionality results.
+9. Integration testing results.
+10. Performance results.
+11. Automated test results.
+12. Remaining issues.
+13. Production readiness assessment.
+
+For each test, include:
+- Test name.
+- Expected result.
+- Actual result.
+- Pass or fail.
+- Evidence or test output.
+
+## FINAL ACCEPTANCE CRITERIA
+
+WorkSphere must not be declared production-ready until:
+
+- Critical security issues are resolved.
+- High-severity vulnerabilities are resolved or explicitly documented with mitigation.
+- Authentication works.
+- Authorization works.
+- Multi-tenant isolation is verified.
+- Database integrity is confirmed.
+- Core CRUD operations work.
+- Frontend and backend integration works.
+- Automated tests are executed.
+- Production build succeeds.
+- Deployment configuration is verified.
+
+If external credentials or services are unavailable, clearly identify those items as unverified.
+
+Do not fake test results.
+
+Start by auditing the existing project, then fix issues systematically and re-test the application.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-09T19:32:25+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\yashp\Projects\atlassian-website\styles.css (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- c:\Users\yashp\Projects\atlassian-website\app.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\yashp\Projects\atlassian-website\README.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\yashp\Projects\atlassian-website\backend\src\routes\task.routes.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\yashp\Projects\atlassian-website\backend\src\routes\index.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\yashp\Projects\atlassian-website\backend\src\routes\integration.routes.js (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
