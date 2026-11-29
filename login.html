@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="pageTitle">Log in to your Atlassian account</title>
+  <title id="pageTitle">Log in to your WorkSphere account</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12.923 17.513c-.347-.394-.904-.548-1.393-.384L3.63 19.866c-.69.231-.969 1.1-.531 1.636l8.835 10.742c.404.491 1.157.481 1.547-.02l3.447-4.437-4.005-10.274zm6.154-15.026c-.4-.491-1.158-.481-1.548.02l-3.446 4.437 4.005 10.274c.347.394.904.548 1.393.384l7.9-2.737c.69-.231.969-1.1.531-1.636L19.077 2.487z' fill='%230052CC'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -609,16 +609,16 @@
        ========================================================================== -->
   <main class="atlassian-card" id="atlassianCard">
 
-    <!-- Top Logo: Official Atlassian Sail + ATLASSIAN -->
-    <a href="index.html" class="atlassian-logo-wrap" title="Atlassian">
+    <!-- Top Logo: WORKSPHERE -->
+    <a href="index.html" class="atlassian-logo-wrap" title="WorkSphere">
       <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
         <path d="M12.923 17.513c-.347-.394-.904-.548-1.393-.384L3.63 19.866c-.69.231-.969 1.1-.531 1.636l8.835 10.742c.404.491 1.157.481 1.547-.02l3.447-4.437-4.005-10.274zm6.154-15.026c-.4-.491-1.158-.481-1.548.02l-3.446 4.437 4.005 10.274c.347.394.904.548 1.393.384l7.9-2.737c.69-.231.969-1.1.531-1.636L19.077 2.487z" fill="#0052CC"/>
       </svg>
-      <span class="atlassian-brand-text">ATLASSIAN</span>
+      <span class="atlassian-brand-text">WORKSPHERE</span>
     </a>
 
     <!-- Header Heading -->
-    <h1 class="atlassian-heading" id="mainCardHeading">Log in to your Atlassian account</h1>
+    <h1 class="atlassian-heading" id="mainCardHeading">Log in to your WorkSphere account</h1>
 
     <!-- Feedback Notice Alert Banner -->
     <div class="alert-banner" id="authAlertBanner"></div>
@@ -774,7 +774,7 @@
       </form>
 
       <div style="margin-top: 16px; font-size: 13px;">
-        <span style="color: #6B778C;">Already have an Atlassian account?</span>
+        <span style="color: #6B778C;">Already have a WorkSphere account?</span>
         <button type="button" class="link-secondary" id="btnBackToLogin" style="margin-top:0;">Log in</button>
       </div>
     </div>
@@ -788,7 +788,7 @@
         <svg width="14" height="14" viewBox="0 0 32 32" fill="none">
           <path d="M12.923 17.513c-.347-.394-.904-.548-1.393-.384L3.63 19.866c-.69.231-.969 1.1-.531 1.636l8.835 10.742c.404.491 1.157.481 1.547-.02l3.447-4.437-4.005-10.274zm6.154-15.026c-.4-.491-1.158-.481-1.548.02l-3.446 4.437 4.005 10.274c.347.394.904.548 1.393.384l7.9-2.737c.69-.231.969-1.1.531-1.636L19.077 2.487z" fill="#7A869A"/>
         </svg>
-        <span>ATLASSIAN</span>
+        <span>WORKSPHERE</span>
       </div>
 
       <div>
@@ -962,8 +962,8 @@
 
       // 3. Configure Logout Mode vs Login Mode
       if (isLogoutAction) {
-        pageTitle.textContent = 'Log out of your Atlassian account';
-        mainCardHeading.textContent = 'Log out of your Atlassian account';
+        pageTitle.textContent = 'Log out of your WorkSphere account';
+        mainCardHeading.textContent = 'Log out of your WorkSphere account';
         btnPrimaryActionText.textContent = 'Log out';
         btnSwitchAccount.textContent = 'Log in to another account';
 
@@ -978,7 +978,7 @@
           localStorage.removeItem('worksphere_refresh_token');
           localStorage.removeItem('worksphere_user');
 
-          showAlert('success', "You've successfully logged out of your Atlassian account.");
+          showAlert('success', "You've successfully logged out of your WorkSphere account.");
           setTimeout(() => {
             window.location.href = continueUrl || 'login.html';
           }, 800);
@@ -986,8 +986,8 @@
 
       } else {
         // Standard Log In Mode
-        pageTitle.textContent = 'Log in to your Atlassian account';
-        mainCardHeading.textContent = 'Log in to your Atlassian account';
+        pageTitle.textContent = 'Log in to your WorkSphere account';
+        mainCardHeading.textContent = 'Log in to your WorkSphere account';
         btnPrimaryActionText.textContent = `Continue as ${activeUser.name}`;
         btnSwitchAccount.textContent = 'Log in to another account';
 
