@@ -8,8 +8,17 @@
  */
 
 const path = require('path');
-require(path.join(__dirname, 'backend', 'node_modules', 'dotenv')).config();
-const express = require(path.join(__dirname, 'backend', 'node_modules', 'express'));
+
+function safeRequire(pkg) {
+  try {
+    return require(pkg);
+  } catch (_) {
+    return require(path.join(__dirname, 'backend', 'node_modules', pkg));
+  }
+}
+
+safeRequire('dotenv').config();
+const express = safeRequire('express');
 const { app, server } = require('./backend/src/app');
 
 const PORT = process.env.PORT || 3000;
@@ -76,6 +85,24 @@ app.get('/login.html', (req, res) => {
   res.sendFile(path.join(__dirname, 'login.html'));
 });
 
+// Protect internal server/backend files from direct static file serving
+app.use((req, res, next) => {
+  const reqPath = (req.path || '').toLowerCase();
+  if (
+    reqPath.startsWith('/backend') ||
+    reqPath.startsWith('/api/index') ||
+    reqPath === '/server.js' ||
+    reqPath === '/package.json' ||
+    reqPath === '/package-lock.json' ||
+    reqPath === '/vercel.json' ||
+    reqPath.startsWith('/.env') ||
+    reqPath.startsWith('/.git')
+  ) {
+    return res.status(404).send('Not found');
+  }
+  next();
+});
+
 // Serve Frontend Static Assets (styles.css, app.js, api.js, logo.png, assets/)
 app.use(express.static(__dirname, {
   extensions: ['html', 'htm'],
@@ -83,16 +110,20 @@ app.use(express.static(__dirname, {
   maxAge: '0'
 }));
 
-// Start the Unified Server
-server.listen(PORT, '0.0.0.0', () => {
-  console.log('\n======================================================');
-  console.log('  🚀 WORKSPHERE FULL-STACK SAAS RUNNING ON LOCALHOST');
-  console.log('======================================================');
-  console.log(`  🌐 Dashboard:       http://localhost:${PORT}/index.html`);
-  console.log(`  🎯 Jira Workspace:  http://localhost:${PORT}/jira.html?tab=workedon`);
-  console.log(`  🔐 Sign In Portal:  http://localhost:${PORT}/login.html`);
-  console.log(`  ⚡ API Health:      http://localhost:${PORT}/api/health`);
-  console.log(`  🐘 Database:        PostgreSQL 16.1 (Active on port 5432)`);
-  console.log(`  🔌 Socket.IO:       ws://localhost:${PORT}`);
-  console.log('======================================================\n');
-});
+// Start the Unified Server locally (Vercel Serverless exports `app` directly)
+if (require.main === module && !process.env.VERCEL) {
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log('\n======================================================');
+    console.log('  🚀 WORKSPHERE FULL-STACK SAAS RUNNING ON LOCALHOST');
+    console.log('======================================================');
+    console.log(`  🌐 Dashboard:       http://localhost:${PORT}/index.html`);
+    console.log(`  🎯 Jira Workspace:  http://localhost:${PORT}/jira.html?tab=workedon`);
+    console.log(`  🔐 Sign In Portal:  http://localhost:${PORT}/login.html`);
+    console.log(`  ⚡ API Health:      http://localhost:${PORT}/api/health`);
+    console.log(`  🐘 Database:        PostgreSQL 16.1 (Active on port 5432)`);
+    console.log(`  🔌 Socket.IO:       ws://localhost:${PORT}`);
+    console.log('======================================================\n');
+  });
+}
+
+module.exports = app;
