@@ -27,10 +27,28 @@ function requireAuthPage(req, res, next) {
   const token = req.cookies?.accessToken || req.cookies?.refreshToken;
   if (!token) {
     const target = req.originalUrl || req.url || '/index.html';
+    const isRootEntry = req.path === '/' || req.path === '/index.html';
+    const introSeen = req.cookies?.ws_intro_seen === '1';
+
+    if (isRootEntry && !introSeen) {
+      return res.redirect(`/intro.html?redirect=${encodeURIComponent(target)}`);
+    }
     return res.redirect(`/login.html?redirect=${encodeURIComponent(target)}`);
   }
   next();
 }
+
+// Public 3D Brand Intro Routes (Redirects authenticated users straight to dashboard unless replay=1)
+function serveIntroPage(req, res) {
+  const token = req.cookies?.accessToken || req.cookies?.refreshToken;
+  if (token && req.query?.replay !== '1') {
+    return res.redirect('/index.html');
+  }
+  return res.sendFile(path.join(__dirname, 'intro.html'));
+}
+
+app.get('/intro', serveIntroPage);
+app.get('/intro.html', serveIntroPage);
 
 // Protected Dashboard Page Route Handlers
 app.get('/', requireAuthPage, (req, res) => {
